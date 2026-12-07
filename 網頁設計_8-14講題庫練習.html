@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>網頁設計 8–14 講題庫練習</title>
+  <style>
+    :root {
+      --primary: #0F4761;
+      --primary-light: #1a668a;
+      --primary-bg: #eef6fa;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 20px 16px 18px;
+      box-shadow: 0 2px 10px rgba(15, 71, 97, 0.16);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .header-sub {
+      font-size: 0.85rem;
+      opacity: 0.86;
+      margin-top: 2px;
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.14);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 960px;
+      margin: 18px auto 60px;
+      padding: 0 14px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary-light); color: var(--primary); }
+    button.active, button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.primary:hover { background: var(--primary-light); color: #fff; }
+    button.danger { color: var(--err); border-color: #fecaca; }
+    button.danger:hover { background: var(--err-bg); border-color: var(--err); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-source { background: var(--primary-bg); color: var(--primary); }
+    .badge-ch { background: #f1f5f9; color: #334155; }
+    .badge-type { background: #ede9fe; color: #5b21b6; }
+    .badge-wrong { background: var(--err-bg); color: var(--err); }
+    .badge-done { background: var(--ok-bg); color: var(--ok); }
+    .q-stem {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+      white-space: pre-line;
+    }
+    .q-stem .q-label {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-bg);
+      border-color: var(--primary-light);
+    }
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+    .tf-btn {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 14px;
+    }
+    .scratchpad {
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+    .answer-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 16px;
+      margin-top: 12px;
+      white-space: pre-line;
+      font-size: 0.95rem;
+    }
+    .answer-box.ok-box { border-left-color: var(--ok); background: #f0fdf4; }
+    .answer-box.err-box { border-left-color: var(--err); background: #fef2f2; }
+    .answer-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .answer-box.ok-box .answer-title { color: var(--ok); }
+    .answer-box.err-box .answer-title { color: var(--err); }
+    .self-grade {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--muted);
+    }
+    .star-btn.starred {
+      background: var(--warn-bg);
+      border-color: #f59e0b;
+      color: var(--warn);
+    }
+    @media (max-width: 600px) {
+      .q-card { padding: 15px; }
+      .q-stem { font-size: 1rem; }
+      .shortcut-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>網頁設計 8–14 講題庫練習</h1>
+        <div class="header-sub">收錄課本自我評量（40 題）＋ 作業解答（70 題），共 110 題</div>
+      </div>
+      <div class="stats-bar" id="statsBar"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="panel">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="sourceFilter">題庫來源</label>
+          <select id="sourceFilter">
+            <option value="all">全部題庫（110 題）</option>
+            <option value="self">課本自我評量（40 題）</option>
+            <option value="hw">作業解答（70 題）</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="chapterFilter">章節範圍</label>
+          <select id="chapterFilter">
+            <option value="all">全部章節（8–14 講）</option>
+            <option value="8">第八章 瑜伽教室網站</option>
+            <option value="9">第九章 寵物美容網站</option>
+            <option value="10">第十章 個人教練網站</option>
+            <option value="11">第十一章 民宿訂房網站</option>
+            <option value="12">第十二章 家教媒合網站</option>
+            <option value="13">第十三章 汽車保養網站</option>
+            <option value="14">第十四章 才藝教室網站</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="typeFilter">題型篩選</label>
+          <select id="typeFilter">
+            <option value="all">全部題型</option>
+            <option value="mc">選擇題</option>
+            <option value="tf">是非題</option>
+            <option value="short">簡答／情境題</option>
+            <option value="practice">實作／主動測試題</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="scopeFilter">作答狀態</label>
+          <select id="scopeFilter">
+            <option value="all">全部題目</option>
+            <option value="unanswered">只看未作答</option>
+            <option value="wrong">只看錯題本</option>
+            <option value="starred">只看收藏題</option>
+          </select>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="btn-group">
+          <button id="modeQuizBtn" class="active">逐題練習</button>
+          <button id="modeListBtn">列表總覽</button>
+          <button id="shuffleBtn">隨機出題</button>
+          <button id="toggleAllAnsBtn" style="display:none;">全部展開解答</button>
+        </div>
+        <div class="btn-group">
+          <button id="resetProgressBtn" class="danger">重置作答紀錄</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mainArea"></div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id":"self_8_1","source":"self","sourceLabel":"課本自我評量","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第一題","type":"tf","stem":"瑜伽教室的學員每月續費的主要原因，是課程設計的科學性和體能數據的改善。","options":[],"correct":"X","answer":"×。續費賣的是「不必與他人比較的練習空間」這份感受，不是科學數據；第 3.4 節指出量化體能進步反而會啟動防禦性計算。"},{"id":"self_8_2","source":"self","sourceLabel":"課本自我評量","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第二題","type":"tf","stem":"在本講的容量邏輯中，「可報名名額」是寫死在資料裡的固定值，與「已確認報名」數目無關。","options":[],"correct":"X","answer":"×。可報名名額是「課程名額 - 已確認報名」即時算出的，取消後名額會自動回到池子，並非寫死的固定值。"},{"id":"self_8_3","source":"self","sourceLabel":"課本自我評量","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第三題","type":"mc","stem":"根據本講心理學錨點分析，下列哪一張首頁照片最可能讓入門學員在五十毫秒內產生「這裡接受我不完美的狀態」的訊號？","options":["（甲） 師資認證老師做出完美倒立，背景為白牆鏡子","（乙） 柔和燈光、木質地板，一個普通體態的學員在做基礎動作，臉部放鬆","（丙） 多位學員排成整齊隊形，以一致動作拍攝的宣傳照","（丁） 教室外觀全景加招牌照片"],"correct":1,"answer":"（乙）。普通體態、放鬆臉部的學員照觸發社會證明，在五十毫秒內讓新手覺得「我不會是全場最差的那個」；其餘三張都在強調完美或整齊，反而放大落差感。"},{"id":"self_8_4","source":"self","sourceLabel":"課本自我評量","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第五題","type":"mc","stem":"對一個有臨時加班顧慮的上班族學員，下列哪一段費用說明最能降低她「敢不敢固定預約」的猶豫？","options":["（甲） 月費方案，每月固定兩堂","（乙） 十堂卡不限期，上課前二十四小時可免費取消，若未取消扣一堂","（丙） 單堂現場購買，無需預約","（丁） 優惠年費，一次繳清，不設退費"],"correct":1,"answer":"（乙）。不限期加上「上課前二十四小時可免費取消」直接化解臨時加班的猶豫，正面回應第 2.1 節提到的取消彈性需求；其餘方案不是綁死時間就是不可退費。"},{"id":"self_9_5","source":"self","sourceLabel":"課本自我評量","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第一題","type":"tf","stem":"根據本講業態需求，飼主帶寵物去美容時，主要的決策動力是期待「剪出完美造型」的喜悅。","options":[],"correct":"X","answer":"×。本講指出飼主的主要顧慮不是造型結果，而是看不見的服務過程；損失規避也說明飼主怕寵物受傷遠勝期待完美造型，所以決策動力是「不會出事」的安心，不是完美造型的喜悅。信任建立在「看得見、不出事」，美感只是加分項。"},{"id":"self_9_6","source":"self","sourceLabel":"課本自我評量","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第二題","type":"short","stem":"表 9-3 的 Appointment 為什麼把「狀態」欄位做成狀態機，而不是讓店家在欄位裡自由填字？請各舉一個「自由填字」會出問題的例子。","options":[],"correct":null,"answer":"因為狀態若是自由填字，店家會寫出系統無法判讀的值，也擋不住不合理的轉移。例如有人填「服務完了」、有人填「已完成」，系統當成兩種狀態；或把「已完成」改回「已預約」，造成已結束的單又被當成待服務。做成狀態機就能把允許的值與方向寫死，限制「只能是哪些值、只能往哪轉」，避免錯亂。"},{"id":"self_9_7","source":"self","sourceLabel":"課本自我評量","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第三題","type":"short","stem":"請依本講的允許轉移表，寫出「服務中」這個狀態可以轉到哪些狀態，並指出「已完成→已預約」這個轉移為什麼不被允許。","options":[],"correct":null,"answer":"依允許轉移表，「服務中」可以轉到「等待接回」或「風險暫停」。「已完成→已預約」不被允許，因為「已完成」是終態，終態是單行道、不可再轉移，否則會出現已結束的單又跳回開頭的錯亂。"},{"id":"self_9_8","source":"self","sourceLabel":"課本自我評量","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第四題","type":"short","stem":"一位飼主帶著一隻敏感的貓第一次走進你的店。根據本講「三個信任觸發」，你會在哪個時間點採取什麼行動？為什麼？","options":[],"correct":null,"answer":"在飼主一進店、寵物還沒交出去時，先以具體環境說明（如消毒方式、透明美容區）建立第一層安心；服務過程中傳即時照片或短訊，打斷飼主對敏感貓的最壞想像；服務後交一張細緻的健康回報單。因為三個信任觸發各自打在「進店前的猶豫、服務中的代理焦慮、服務後的回顧」三個時間點，逐點接住焦慮。"},{"id":"self_9_9","source":"self","sourceLabel":"課本自我評量","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第五題","type":"mc","stem":"本講提示詞中，哪一句話是用來確保 AI 產出的網站在手機上也能讀（即採用 RWD）？","options":["（甲） 請避免假評價、假資歷、假價格或過度承諾","（乙） 請使用 RWD，手機、平板、桌機都要可讀","（丙） 做成一個可以直接打開的單一 index.html","（丁） 表單與按鈕要有清楚的互動狀態"],"correct":1,"answer":"（乙）。只有「請使用 RWD，手機、平板、桌機都要可讀」直接要求跨裝置可讀；甲是防造假、丙是單檔形式、丁是互動狀態，都與手機可讀無關。"},{"id":"self_9_10","source":"self","sourceLabel":"課本自我評量","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第六題","type":"short","stem":"第 5.1 節提示詞的【寵物服務資料欄位】要求示範 HealthNote、BehaviorNote、RiskConsent 三個物件。請說明它們各自對應到預約表單裡的哪一塊輸入，以及為什麼這些欄位不能省略。","options":[],"correct":null,"answer":"HealthNote 對應表單的健康狀況輸入（皮膚、過敏、既往病史告知），BehaviorNote 對應行為特徵輸入（怕吹風、咬人、需戴口罩），RiskConsent 對應風險同意的勾選與緊急聯絡欄位。三者分別餵養健康評估、安全安排與風險告知，是安排美容師、採取安全措施與服務前風險評估的最低安全資訊，少了就讓服務在看不見風險的情況下進行。"},{"id":"self_10_11","source":"self","sourceLabel":"課本自我評量","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第一題","type":"tf","stem":"個人教練的潛在學員在決定預約諮詢之前，主要評估的是教練的獎牌數與競賽成績。","options":[],"correct":"X","answer":"×。學員第一順位看的是與自己背景相近的案例，不是獎牌與競賽成績。"},{"id":"self_10_12","source":"self","sourceLabel":"課本自我評量","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第二題","type":"tf","stem":"自由教練採取「場租分潤」模式，是為了把固定的場地成本轉化為只在帶課時才產生的變動成本，以提升財務彈性。","options":[],"correct":"O","answer":"✓。場租分潤把固定的場地成本轉成只在帶課時才產生的變動成本。"},{"id":"self_10_13","source":"self","sourceLabel":"課本自我評量","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第三題","type":"mc","stem":"根據梅爾等人（1995）的信任三支柱理論，下列哪一種教練行為，最直接提升學員對「善意」維度的信任感？","options":["（甲） 展示七張國際認證證照","（乙） 課後主動追蹤學員的飲食狀況並給予個別回饋","（丙） 在 IG 貼出極端的學員體態對比圖","（丁） 提供買二十堂送兩堂的折扣優惠"],"correct":1,"answer":"（乙）。善意對應傾聽與個別化，課後個別回饋正是善意；證照屬能力、真實案例屬正直。"},{"id":"self_10_14","source":"self","sourceLabel":"課本自我評量","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第四題","type":"short","stem":"一位自由教練月收入全來自實體私教，已帶到體力極限。請根據本講產業營運邏輯，說明他可採取哪兩種方式擴大收入，並說明各自的原理。","options":[],"correct":null,"answer":"兩種方式為「知識資產化」（把實體課萃取成線上影音產品，邊際成本趨近零，突破實體課的時間天花板）與「社群長期價值化」（用課後追蹤與社群連結拉高續報率與學員終身價值）。時間有上限，要靠這兩條槓桿擴大收入。"},{"id":"self_10_15","source":"self","sourceLabel":"課本自我評量","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第五題","type":"mc","stem":"下列哪一則學員見證，對「完全沒有訓練背景的初學者」具有最高的說服力？","options":["（甲） 「三個月六塊腹肌上身，感謝教練！」","（乙） 「教練把動作說得很清楚，術語不多，我聽得懂。」","（丙） 「我是坐辦公室的，以前爬三層樓梯會喘，現在不會了。第八週，深蹲角度已經可以過大腿平行。」","（丁） 「世界級的訓練品質，非常專業！」"],"correct":2,"answer":"（丙）。初學者的說服力來自相同起點，（丙）兼具同類起點與可量化進步。"},{"id":"self_10_16","source":"self","sourceLabel":"課本自我評量","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第六題","type":"tf","stem":"推銷高抽佣補充品的問題，在於教練未告知自己的商業利益，違反了信任三支柱中「正直」的期待。","options":[],"correct":"O","answer":"✓。未揭露抽佣利益違反信任三支柱中的正直。"},{"id":"self_11_17","source":"self","sourceLabel":"課本自我評量","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第一題","type":"short","stem":"為什麼民宿訂房網站不能只做一個聯絡表單？","options":[],"correct":null,"answer":"表單只收資料、不保證房況，房東得人工確認日期與撞單，客人一多就超賣或漏回；功能型網站要管房況不只收資料。"},{"id":"self_11_18","source":"self","sourceLabel":"課本自我評量","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第二題","type":"short","stem":"RoomType 和 Room 有什麼不同？","options":[],"correct":null,"answer":"RoomType 是對外的房型（分類），Room 是實際可出租的房間（實體）；一個房型可對應多間房，否則賣一間就誤判整個房型售罄，或反過來超賣。"},{"id":"self_11_19","source":"self","sourceLabel":"課本自我評量","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第三題","type":"short","stem":"為什麼要有「保留中」狀態？","options":[],"correct":null,"answer":"旅客付款期間若房間還顯示可訂，另一人同時下單就超賣；「保留中」先把房間鎖一段時間，付款成功才轉已預訂，是擋超賣的關鍵一步。"},{"id":"self_11_20","source":"self","sourceLabel":"課本自我評量","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第四題","type":"short","stem":"付款成功頁和 webhook 的差別是什麼？","options":[],"correct":null,"answer":"付款成功頁只是導回旅客看到的體驗提示，webhook 是金流商主動通知的結果，應以 webhook 作為確認付款的主信源、不信成功頁。"},{"id":"self_11_21","source":"self","sourceLabel":"課本自我評量","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第五題","type":"short","stem":"取消政策為什麼會影響轉換率？","options":[],"correct":null,"answer":"損失趨避讓人對退費損失特別敏感，太硬的取消政策會讓旅客卡在下單前的損失焦慮而停住，階梯式政策才能平衡安全感與成本。"},{"id":"self_11_22","source":"self","sourceLabel":"課本自我評量","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第六題","type":"short","stem":"如果同一天同一間房被兩個人訂到，可能是哪個流程沒有設計好？","options":[],"correct":null,"answer":"「暫時保留」或併發保護沒設計好，付款期間房間沒被鎖住，兩人同時下單就重複賣出。"},{"id":"self_11_23","source":"self","sourceLabel":"課本自我評量","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第七題","type":"short","stem":"民宿官網直訂和 OTA 平台應該是什麼關係？","options":[],"correct":null,"answer":"平台負責拉新、官網負責留存；直訂不是取代平台，而是降低抽成與經營回頭客。"},{"id":"self_11_24","source":"self","sourceLabel":"課本自我評量","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第八題","type":"short","stem":"哪些內容可以包裝？哪些內容不能偽裝？","options":[],"correct":null,"answer":"生活感、氣氛可以包裝呈現但不能照騙（例如把小房間拍大）；評論、證照、媒體報導等事實不能偽造。"},{"id":"self_12_25","source":"self","sourceLabel":"課本自我評量","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第一題","type":"tf","stem":"家長選家教時，最主要的判斷依據是老師的教學方法說明。","options":[],"correct":"X","answer":"×。家長真正買的是「責任焦慮的解除」與安心感（§1、3.4），教學方法說明只是其中一項，不是最主要依據。"},{"id":"self_12_26","source":"self","sourceLabel":"課本自我評量","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第二題","type":"mc","stem":"根據 Iyengar 與 Lepper 的研究，家教平台搜尋結果頁面應如何設計較能提升媒合率？","options":["（甲） 顯示所有符合條件的老師，讓家長有最多選擇","（乙） 根據需求預先篩選，只呈現三到五位最匹配的老師","（丙） 讓家長自行設定篩選，不預設限制","（丁） 隨機排列，確保公平"],"correct":1,"answer":"（乙）。Iyengar 與 Lepper 的果醬實驗顯示選項過多會降低決策意願，預先篩選到三到五位最能提升媒合率（3.4）。"},{"id":"self_12_27","source":"self","sourceLabel":"課本自我評量","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第三題","type":"tf","stem":"「VIP 老師需繳保證金」制度的唯一目的是篩選優質師資，平台沒有其他財務效益。","options":[],"correct":"X","answer":"×。該制度同時帶來預繳保證金或年費的財務效益與優先派案曝光（2.1），「唯一目的、沒有其他財務效益」並不成立。"},{"id":"self_12_28","source":"self","sourceLabel":"課本自我評量","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第四題","type":"short","stem":"你的平台老師頁面只顯示「學歷、科目、收費」。依信任三支柱，善意與誠信各欠缺什麼？各舉一個具體頁面元素補強。","options":[],"correct":null,"answer":"信任三支柱中學歷收費屬資歷；善意缺「願意為這個孩子付出」的證據，可加試教示範影片補強；誠信缺「評價不只報喜」的證據，可加一則公開的非五星評語與老師回應補強（3.4）。"},{"id":"self_12_29","source":"self","sourceLabel":"課本自我評量","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第五題","type":"mc","stem":"家長查看老師聯絡方式後，因時段不符未進行試教。哪種合約設計不恰當？","options":["（甲） 試教後不滿意可申請更換老師","（乙） 查看聯絡方式後費用即不退還","（丙） 媒合不成功退還刊登費五成","（丁） 提供一次免費試教機會"],"correct":1,"answer":"（乙）。「查看聯絡方式後費用即不退」是把媒合風險全轉嫁給家長的霸王條款（3.5）。"},{"id":"self_13_30","source":"self","sourceLabel":"課本自我評量","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第一題","type":"tf","stem":"車主在選擇保養廠時，最主要的評估標準是技師的技術證照數量。","options":[],"correct":"X","answer":"×。車主找的是「哪個動作讓我覺得不怕被看」這類信任線索，不是技術證照數量。"},{"id":"self_13_31","source":"self","sourceLabel":"課本自我評量","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第二題","type":"tf","stem":"有競爭力的保養廠，零件收入占比通常高於工資收入，因為工資受市場行情壓縮、零件毛利空間較大。","options":[],"correct":"O","answer":"✓。工資受牌價壓縮、零件毛利空間大，有競爭力的廠零件收入常占營收六成以上。"},{"id":"self_13_32","source":"self","sourceLabel":"課本自我評量","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第三題","type":"mc","stem":"根據信號理論，哪個做法是「作弊成本最高」的信任信號？","options":["（甲） 廠門口掛上所有技師的證照框","（乙） 維修中主動 LINE 傳零件拆解照片，新舊件並排給客戶看","（丙） 官網刊登「絕不使用副廠件」聲明","（丁） 提供三個月保固承諾"],"correct":1,"answer":"（乙）。施工照片對誠實技師近乎零成本、對想換劣質件者卻過不了關，作弊成本最高。"},{"id":"self_13_33","source":"self","sourceLabel":"課本自我評量","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第四題","type":"mc","stem":"報價單上的「煞車皮」一項，車主表示「這次先不換，下次再說」。在 EstimateLine 與報價單狀態設計裡，這一項最適合標成下列哪一種狀態？","options":["（甲） 已同意","（乙） 待確認","（丙） 車主暫緩（原書漏印「緩」字）","（丁） 直接從報價單刪除"],"correct":2,"answer":"（丙）。車主「先不換、下次再說」對應報價單的「車主暫緩」，保留紀錄而非直接刪除。"},{"id":"self_13_34","source":"self","sourceLabel":"課本自我評量","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第五題","type":"tf","stem":"里程提醒可以只用「距離上次保養的公里數」當觸發條件，不需要時間間隔，因為所有車主都會定期回報里程。","options":[],"correct":"X","answer":"×。表 13-5 同時列里程與時間兩種提醒，且不能假設所有車主都會定期回報里程。"},{"id":"self_14_35","source":"self","sourceLabel":"課本自我評量","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第一題","type":"tf","stem":"才藝教室的主要決策者是孩子，家長只是付費的配合者，所以招生網站的主要溝通對象是孩子。","options":[],"correct":"X","answer":"×。付錢與真正要被滿足的是家長，溝通對象是家長而非孩子。"},{"id":"self_14_36","source":"self","sourceLabel":"課本自我評量","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第二題","type":"tf","stem":"「學員在這裡學了兩年，今天在舞臺上完成第一次獨奏」這種具體的家長見證，對準備報名的家長來說，說服力高於一則五星好評。","options":[],"correct":"O","answer":"✓。生活狀態相近家長的具體心得，社會證明力高於一則五星評分。"},{"id":"self_14_37","source":"self","sourceLabel":"課本自我評量","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第三題","type":"mc","stem":"根據選擇超載的研究，招生頁課程列表哪一種設計更可能讓家長完成報名？","options":["（甲） 列出所有十二種才藝，讓家長自由選擇","（乙） 依年齡分三層，每層列最適合的兩到三種才藝，附簡短說明","（丙） 只列最受歡迎的才藝，不說明年齡適合範圍","（丁） 讓家長填問卷後再給建議，不在頁面上列課程"],"correct":1,"answer":"（乙）。分齡分級讓家長只做「A 還是 B」，選項愈窄轉換愈快。"},{"id":"self_14_38","source":"self","sourceLabel":"課本自我評量","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第四題","type":"short","stem":"諮詢老師對剛試上完的家長說：「這時段只剩一個位置，今天決定才能享九折，明天恢復原價。」請從信任底線角度說明這句話借用了什麼心理機制，以及對長期客戶關係的潛在傷害。","options":[],"correct":null,"answer":"借用了損失規避（把「失去名額」與「失去折扣」放大成痛點），並以人為稀缺製造急迫，屬於名額勒索、違反「不偽裝稀缺」的信任底線，長期會折損家長對教室的信任、傷害續班與口碑。"},{"id":"self_14_39","source":"self","sourceLabel":"課本自我評量","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第五題","type":"mc","stem":"下列哪一種師資介紹方式，最能降低家長「教學環境安全隱憂」的恐懼？","options":["（甲） 列出老師姓名和教學年資","（乙） 強調教室得獎紀錄","（丙） 主動列出師資學歷、教師認證與犯罪紀錄查核說明","（丁） 提供詳細的收費說明"],"correct":2,"answer":"（丙）。主動揭露學歷、認證與查核，正面回應環境安全的不確定。"},{"id":"self_14_40","source":"self","sourceLabel":"課本自我評量","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第六題","type":"tf","stem":"「免費試上一堂」作為招生漏斗的行動設計，比「直接要求家長填報名表並繳費」更能提升從「考慮」到「行動」的轉換意願。","options":[],"correct":"O","answer":"✓。試上降低承諾門檻，是「考慮」轉「行動」最重要的招生轉換。"},{"id":"hw_8_41","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第一題","type":"mc","stem":"一位身體僵硬、從沒上過瑜伽課的上班族客人點進瑜伽教室網站，最希望在前幾秒被回答的隱藏問題是下列何者？","options":["(1) 這家教室的老師得過幾個國際大獎","(2) 這裡的人看起來跟我像不像、我會不會是全場最差的那一個","(3) 教室的脈輪課與淨化石如何購買","(4) 完整的瑜伽流派發展歷史"],"correct":1,"answer":"(2)。瑜伽學員表面買的是身體練習，真正怕的是「我會不會是全場最差、再多一個地方讓我覺得自己不夠好」。網站第一個任務就是替她放下這份恐懼——讓她看到「這裡的人跟我像」「在這裡不用跟任何人比」。(1) 是把老師神格化的方向；(3) 反而觸發她對靈性商業動機的警覺；(4) 是與她決定無關的背景知識。"},{"id":"hw_8_42","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第二題","type":"mc","stem":"根據本講的心理學錨點分析，下列哪一張首頁照片最可能讓入門學員在五十毫秒內產生「這裡接受我不完美」的訊號？","options":["(1) 精瘦老師在白牆鏡子前做完美倒立","(2) 多位學員排成整齊隊形、動作一致的宣傳照","(3) 柔和燈光、木質地板，一位普通體態的學員做基礎動作、臉部放鬆","(4) 教室外觀全景加大型招牌"],"correct":2,"answer":"(3)。人對畫面的第一印象在五十毫秒內形成。木質地板、柔和燈光、普通體態學員臉部放鬆，傳達的是「這裡不競爭、可以不完美」；(1) 精瘦老師做高難度倒立會讓新手在同樣時間內判定「這不是給我的地方」；(2) 整齊隊形像表演與比較；(4) 只是門面，無法回答「我能不能加入」。第一張照片其實是在對陌生人的直覺說：「你不需要贏過任何人。」"},{"id":"hw_8_43","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第三題","type":"mc","stem":"關於瑜伽教室「讓老闆賺錢」的營運邏輯，下列敘述何者正確？","options":["(1) 單堂課收四五百元，扣掉場租水電與老師分潤後，光靠日常課費就能在臺北主要商圈穩穩獲利","(2) RYT200 師資培訓因場地成本已由日常課程攤提，是教室現金流與淨利的重要來源","(3) 平日上午十點到下午四點是尖峰時段，最該排滿熱門課","(4) 把老師改成「底薪加人頭分潤」只會增加財務壓力，沒有任何招生好處"],"correct":1,"answer":"(2)。老手算的不是這個月有幾個學員，而是今年有幾個學員願意踏上師資之路。一場 RYT200 收費十二到十五萬、場地成本已由日常課程攤提，是教室最重要的現金流與淨利來源。(1) 正好相反，光靠單堂課費在臺北主要商圈撐不起一間教室；(3) 平日上午是離峰、不是尖峰，老手會拿來租場或辦主題活動；(4) 底薪加人頭分潤讓老師自帶招募動機、把個人社群變成行銷資產，是降壓而非加壓。"},{"id":"hw_8_44","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第四題","type":"mc","stem":"依本講「一對多報名」的資料與狀態邏輯，當一堂課的名額已全部被確認報名後，學員再來報名時，網站最正確的處理是下列何者？","options":["(1) 仍開放直接報名，現場再看誰先到","(2) 把按鈕改成「加入候補」，登記候補順位、通知方式與保留回覆時間","(3) 直接顯示「已額滿」並關閉這堂課，不留任何後續","(4) 自動把名額加大到能塞下所有人"],"correct":1,"answer":"(2)。本講技術核心是「一對多報名」——一堂課固定老師、固定教室、固定名額，超過容量就進候補。額滿後新的報名要轉成「加入候補」，並記下順位、通知方式與保留回覆時間（例如第一順位被通知後保留 2 小時，逾時再通知下一位）。(1) 會超賣、製造現場爭議；(3) 關閉這堂課等於丟掉想來的學員，也沒處理有人取消後的遞補；(4) 隨意加大名額違反場地容量與安全。"},{"id":"hw_8_45","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第五題","type":"tf","stem":"瑜伽教室文案愈強調「精準分級訓練、科學化改善體態曲度」，愈能打動那位想逃離壓力的上班族學員，因為具體數據比感受更有說服力。","options":[],"correct":"X","answer":"×。那六十分鐘是學員一週裡唯一合法關掉手機、不被任何人需要的時間，她要的是「逃離現實」。「放鬆」「休息一下」是系統一（快速直覺）的語言；「精準分級」「科學化改善體態」會啟動系統二（費力計算），把逃脫現實的誘因換成計算題，反而把人推走。最有效的瑜伽文案不談效果只談感受，「讓你的身體休息一下」比「改善腰椎曲度」更能讓她報名。"},{"id":"hw_8_46","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第六題","type":"tf","stem":"在「一對多報名」的設計裡，學員取消後系統要知道把名額釋放回池子，候補名單則要知道下一位是誰，所以課程網站不是「填完表就結束」。","options":[],"correct":"O","answer":"○。「一對多報名」代表一堂課有很多學員、但不能超過容量，所以名額與狀態必須是活的。有人取消，系統要判斷是否把名額釋放回池子；有候補，系統要知道下一位是誰、何時通知、保留多久。這正是本講要學員看懂的：課程網站不是「填表就好」，背後是報名與候補兩條會流動的狀態流程。"},{"id":"hw_8_47","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第七題","type":"short","stem":"本講提到瑜伽學員報名前心裡有「三個核心恐懼」。請說出這三個恐懼，並各用一句話說明網站可以怎麼回應它。","options":[],"correct":null,"answer":"本講指出三個核心恐懼，以及網站的回應方向——（一）體態的自我羞辱感：她怕自己做不到、旁邊的人輕鬆。網站就不要只放高難度體位法，改放不同體態、不同程度學員的真實照片，告訴她「僵硬的身體更歡迎來」。（二）社群的排外感：她怕進去像旁觀者不是成員。網站用「新手有人帶」的具體流程回應，例如「第一次來請提早十分鐘，有人帶您熟悉環境與課堂節奏」，把不知所措直接清空。（三）靈性外衣下的商業動機：她警覺費用透不透明、有沒有強制消費、老師寫的是人還是神。網站就把費用、退費補課規則寫清楚，老師頁面用人格化的「我為什麼教瑜伽」而非神格化包裝。"},{"id":"hw_8_48","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第八題","type":"short","stem":"本講列出靈性產業三種「走不長」的黑暗手法。請任選其中兩種，說明它的手法與為什麼一家想長久經營的教室不該這樣做。","options":[],"correct":null,"answer":"（任選兩種即可，以下三種供對照）——\n　• 預收多年費用後的計畫性停業：教室財務已是負的，停業前推「十年終身會員」超低價快速吸金，再以「個人因素」關店、把負債留在空殼。它利用「百堂課慢慢用」讓學員不去評估「這家店還能活多久」，又用「限時優惠」讓人停止財務評估。一家想長久經營的教室不該這樣做，因為它涉及詐欺與消保責任，且一旦被識破，整個產業的信任都被連帶傷害。\n　• 靈性關係的越界與神格化操弄：從正常師生邊界漸進越界，建議購買「加持過的物品」、宣稱某學員「業力需要清理」需另付私人課程。它利用人在脆弱時對權威的依附。不該這樣做，因為部分學員正是在生命困惑時把信任交給老師，倫理邊界必須比任何商業場合更嚴格，走向控制與剝削已接近邪教行為。\n　• 虛假資歷與過期認證的溢價詐取：用「私傳認證」「七十二小時冥想集訓」這類可查性極低卻聽起來具體的字眼抬高身價。不該這樣做，因為它借用大腦對「具體性」的信任偏好行騙，學員受傷後還被以「身心排毒必經過程」推諉，在醫療上危險、在消保法上可能構成虛偽標示。（核心一句：靈性場域面對的是在脆弱時刻交付信任的人，商業誠信標準只能更高，不能更低。）"},{"id":"hw_8_49","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"第九題","type":"practice","stem":"請用本講 5.1 的提示詞，讓 AI 工具產出一個瑜伽教室課程報名 index.html。產出後請以本講 5.3 的檢查清單逐項驗收，並特別測試「把某堂課名額設為 0、再去報名」時按鈕是否變成「加入候補」並顯示候補順位。記錄至少兩個需要修改的地方與你打算用的修改句。","options":[],"correct":null,"answer":"（參考評分重點）：本題為實作，無單一標準答案，評分看三件事——\n　(1) 是否完成產出與驗收流程：用 5.1 提示詞產出 index.html，並照 5.3 清單逐項檢查——課表有無老師／時間／教室／名額／狀態、額滿是否轉候補、報名表單有無身體狀況欄位、取消未到扣堂規則是否在報名前看得到、手機版課表是否不用左右滑很久才讀得懂。\n　(2) 是否真的測到一對多報名的狀態邏輯：把某堂課名額設為 0 後再去報名，按鈕應變成「加入候補」並顯示候補順位，而不是仍能直接報名或直接「已額滿」收掉；這是本講技術重點的關鍵驗收點。\n　(3) 記錄的問題與修改句是否具體可操作：例如「手機版週課表要左右滑很久才看得到名額」「額滿的課按鈕沒有變成候補」屬具體；對應修改句可以是「請把手機寬度下的週課表改成直向課卡，名額與狀態直接顯示在卡片上，不要左右捲動」「請讓剩餘名額為 0 的課程按鈕自動改成『加入候補』，送出後顯示候補順位與保留回覆時間」。並確認修改後其他區塊與整站沒有療效承諾、沒有神化老師的文案被一起改壞。"},{"id":"hw_8_50","source":"hw","sourceLabel":"作業解答","chapterNum":8,"chapterTitle":"第八章 瑜伽教室網站","label":"主動測試題（實作）","type":"practice","stem":"用第 1 講的四步測試迴圈（預測 → 觸發＋親眼看畫面 → 故意弄壞它 → 問 AI／換一個 AI 當線索），測你做出來的這個網站。逐項做下面動作，每個做出「⚠」就截圖：\n這頁有名額、候補、扣堂這些會卡住的狀態（業態風險屬 L3），最危險的是沉默失敗——畫面看起來都對，名額卻沒真的擋。當客人故意亂走，看會不會撞牆：\n　• 同一堂課、同一個人連報兩次：按同一堂課的報名鈕兩次 → 看第二次有沒有被擋或進候補。若兩次都成功、名額直接 -2，就是名額沒守住，⚠ 截圖。\n　• 額滿那堂再按報名：找一堂剩餘名額為 0（或先把某堂名額設為 0）的課，按它的報名鈕 → 看按鈕是不是變成「加入候補」並顯示候補順位。剩 0 還能直接報名成功，就是該轉候補卻沒轉，⚠ 截圖。\n　• 取消一筆，看名額有沒有放回：取消一筆已報名 → 看那堂的「剩餘名額」有沒有 +1、候補第一順位有沒有遞補。數字沒動就是池子沒釋放，⚠ 截圖。\n　• 報到一半按重整：填了報名表單後按瀏覽器重整 → 看是回到初始名額，還是卡在中間的怪狀態。卡在怪狀態，⚠ 截圖。\n　• 拿計算機核對名額：自己算「課程名額 - 已確認報名」，跟畫面顯示的「剩 N 名」對一下 → 對不上，⚠ 截圖。\n最該回畫面親手點、親眼看的兩件事：取消後名額有沒有真的放回、額滿有沒有真的轉候補——AI 嘴上說「擋掉了」不算數，自己連報兩次看它擋不擋才算。（提醒：原型重整就回初始資料，「保留 2 小時逾時遞補」要等第 6 節接後端才真的會跑，別當成靜態檔自己會計時。）\n交三樣：① 你截下的 ⚠ 畫面 ② 你問 AI（或換一個品牌 AI）的話 ③ AI 怎麼判斷、怎麼修。","options":[],"correct":null,"answer":"（參考評分重點）：(1) 是否真的去「觸發」了邊界，不是只看第一眼；(2) 高風險的事（表單／狀態／內容真假）有沒有回到「親手點、親眼看」驗證，而不是信 AI 嘴上說沒事；(3) 截圖＋追問是否具體可操作。"},{"id":"hw_9_51","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第一題","type":"mc","stem":"飼主把毛孩交到陌生美容師手上前，心裡最深的恐懼是下列何者？","options":["(1) 美容的價格會不會比別家貴","(2) 我不在的那一小時，後台到底發生了什麼","(3) 網站做得漂不漂亮","(4) 美容師會不會記得我的名字"],"correct":1,"answer":"(2)。本講開宗明義指出，飼主最深的恐懼不是「剪醜了怎麼辦」，而是「我不在的那一小時發生了什麼」——也就是後台的隱蔽性。寵物不能說話，飼主進不了後台，這份對未知的焦慮才是核心。(1) 價格是次要考量；(3) 網站美觀無法回應這份恐懼；(4) 美容師記得名字屬於後續的信任觸發，不是最深的恐懼來源。整個網站的設計目標，就是把那扇看不見的玻璃變透明。"},{"id":"hw_9_52","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第二題","type":"mc","stem":"本講提到「全透明落地玻璃或即時監控」之所以是強而有力的信任信號，最主要的原因是下列何者？","options":["(1) 玻璃店面的裝潢看起來比較高級時尚","(2) 採光好，拍出來的服務後照片更好看","(3) 後台若有粗暴行為的店不可能這樣設計，等於宣告「沒有黑箱」","(4) 玻璃材質比磚牆便宜，可以壓低成本回饋飼主"],"correct":2,"answer":"(3)。依 Spence（1973）的信號理論，在資訊不對稱的市場裡，「代價高昂、難以造假」的信號才可信。全透明玻璃或即時監控正是這種強信號——後台若有粗暴行為的店根本不敢這樣設計，所以飼主接收到的訊息是「這家店宣告了它沒有黑箱」。(1)(2)(4) 都把玻璃當成裝潢、採光或成本問題，沒抓到「難以造假的品質承諾」這個關鍵，說服力遠不如一句「我們沒有需要隱藏的後台」。"},{"id":"hw_9_53","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第三題","type":"mc","stem":"關於寵物美容店常見的「包月制」生意邏輯，下列敘述何者正確？","options":["(1) 包月只是把單次價格打折，店家其實是賠本做形象","(2) 包月真正的價值在於建立每月自動回訪的客人並累積連續健康檔案，提高黏著度","(3) 包月客戶終身價值通常比散客還低，所以只適合招攬新客","(4) 包月制重點在追求一次性高消費，不需要記錄寵物健康變化"],"correct":1,"answer":"(2)。按次計費一隻中型犬一個月約一千到一千五百元；老手改賣每月兩千五到四千元的包月套餐，含固定洗澡、造型與每月健康追蹤。它真正創造的價值不是折扣，而是「每個月自動出現的客人」，再加上連續累積的健康檔案（皮膚、指甲生長、耳垢季節變化），讓另一家店很難切斷這層關係。穩定包月客的終身價值通常是單次散客的八倍以上。(1)(3)(4) 都誤解了包月，把它看成賠本、低價值或一次性高消費，恰好相反。"},{"id":"hw_9_54","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第四題","type":"mc","stem":"依本講「信任底線」，下列哪一項是寵物美容店不應該做的行為？","options":["(1) 服務中發現皮膚紅腫，先拍照記錄並通知飼主，必要時建議就醫","(2) 前台展示日本進口洗劑，後台卻改用工業級散裝清潔劑","(3) 在預約表單蒐集寵物的健康與行為備註以評估風險","(4) 用次氯酸水消毒桌面、不同品種使用專屬梳具"],"correct":1,"answer":"(2)。本講「信任底線」明確點出三條不可跨越的紅線，底線一就是「廉價洗劑偽裝頂級 SPA」——前台展示進口天然洗劑、後台卻用工業級散裝清潔劑，這違反消費者保護法的廣告真實性規定，更會在飼主看不見的地方慢慢傷害一隻信任你的寵物。(1)(3)(4) 都是本講推崇的正確做法：異常先記錄通知、蒐集風險資料、具體的清潔流程，都是在建立而非破壞信任。"},{"id":"hw_9_55","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第五題","type":"tf","stem":"寵物美容網站只要把服務後的漂亮成品照拍得夠美、夠多，就能建立飼主的信任，不需要呈現服務過程或服務前的原始狀態。","options":[],"correct":"X","answer":"×。本講強調寵物美容「最能建立信任的，不一定是漂亮成品照，而是過程透明」。只放服務後的美照，正好迴避了飼主最在意的「看不見的那一小時」。網站應該示範服務前（記錄打結、紅腫、原始狀態）、服務中（降低代理焦慮）、服務後（呈現結果與下次對照）三種照片記錄，讓飼主相信「牠不會說話，但你會替牠留下記錄」。只靠成品照無法回應後台的隱蔽性恐懼。"},{"id":"hw_9_56","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第六題","type":"tf","stem":"寵物美容網站可以說明皮膚、耳朵或毛況的觀察，但不能把美容服務寫成醫療診斷；若發現異常，正確做法是提醒飼主就醫，而不是自行承諾治療。","options":[],"correct":"O","answer":"○。這正是本講「3.2 建立信任」的原則。網站可以說明皮膚、耳朵或毛況的觀察，幫助飼主了解狀況，但美容店不是醫療機構，不能把服務寫成診斷或承諾治療。若發現異常，正確且合法的做法是先拍照記錄、通知飼主，必要時建議暫停美容並就醫——而不是包裝成「請立即加購本店護理方案」的推銷。這條界線同時關係到專業誠信與法律邊界。"},{"id":"hw_9_57","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第七題","type":"short","stem":"本講把飼主帶寵物去美容前的心理，整理成「三個核心恐懼」。請列出這三個恐懼並各以一句話說明。","options":[],"correct":null,"answer":"本講把飼主的恐懼整理成三個核心恐懼——（一）後台的隱蔽性：飼主最怕的不是剪醜，而是「我不在的那一小時發生了什麼」；寵物不能說話，後台又進不去，這份未知最折磨人。（二）傳染與感染的風險：多隻貓狗共用同一空間，跳蚤、壁蝨、犬舍咳、貓皰疹都可能在一次美容裡傳遞，飼主其實很在意你的清潔聲明，只是不一定開口問。（三）美感落差帶來的雙重傷害：送進去的愛犬接回來認不出來，飼主既自責「沒替牠把關好」，又投射「牠一定覺得丟臉」，因此對溝通確認的需求遠比店家預期高。"},{"id":"hw_9_58","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第八題","type":"short","stem":"本講指出，讓飼主推門進來的通常是三個「信任觸發」訊號。請說明其中的「即時照片或簡訊」如何打斷飼主的「代理焦慮」，並舉一個具體例子。","options":[],"correct":null,"answer":"「代理焦慮」是指飼主因為無法即時得知寵物的狀態，腦子裡會自動播放最壞版本的想像（牠是不是在害怕、是不是被粗暴對待）。「即時照片或簡訊」之所以有效，是因為它用一個真實畫面直接打斷那段腦內小劇場，把想像拉回現實。\n　• 具體例子：美容進行到一半，飼主收到一張「雲吞在等烘乾，很乖」的照片。原本在外面坐立難安、想像著最壞情況的飼主，看到照片後立刻確認寶貝平安，焦慮被一次解除。這種代理焦慮的消除，比任何行銷文字都更有力，也更容易讓飼主成為長期客人。"},{"id":"hw_9_59","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"第九題","type":"practice","stem":"請用本講 5.1 的提示詞，讓 AI 工具產出一個寵物美容網站的 index.html。產出後，請依本講 5.3 的檢查清單，特別檢查三件事：（一）表單是否有蒐集寵物品種、年齡、體重、健康與行為備註，而不是只留姓名電話；（二）是否有服務前後照片記錄，而不是只放漂亮成品照；（三）是否清楚說明風險同意與建議就醫情境。記錄至少兩個需要修改的地方，以及你打算交給 AI 的修改句。","options":[],"correct":null,"answer":"（參考評分重點）：本題為實作，無單一標準答案，評分看三件事——\n　(1) 是否完成產出與檢查流程：用本講 5.1 的提示詞產出 index.html、用瀏覽器與手機寬度打開，並依 5.3 清單逐項檢查。\n　(2) 三項重點檢查是否到位且具體：\n　　• 表單欄位：應蒐集寵物品種、年齡、體重、健康備註（如過敏、心臟病、癲癇）與行為備註（如怕吹風、會咬人、須戴口罩），而不是只留姓名電話——這對應表 9-3 的 PetProfile、HealthNote、BehaviorNote。\n　　• 服務前後照片：應呈現服務前（原始狀態、打結、紅腫）、服務中、服務後三種記錄，而不是只放漂亮成品照——這對應 PhotoRecord 與「過程透明」原則。\n　　• 風險同意與就醫情境：應清楚說明風險告知、緊急聯絡與「發現異常先記錄通知、必要時建議就醫」的處理方式，而不是把異常包裝成強迫加購——這對應 RiskConsent。\n　(3) 記錄的問題與修改句是否具體可操作：例如「表單只有姓名電話，少了健康與行為備註」「整頁只有成品照，沒有服務前後對照」屬具體；修改句要能直接交給 AI 執行，例如「請在預約表單加上寵物品種、年齡、體重欄位，並新增『健康備註』與『行為備註』兩個多行輸入框，最後加一個風險同意勾選框」「請在信任證據區塊加入服務前／服務後對照照片的版位，並補上一段文字：若服務過程中發現皮膚、耳朵或行為異常，我們會先拍照記錄並通知飼主，必要時建議暫停美容並就醫」。並確認修改後其他區塊沒有被弄壞、手機版仍可完成主要行動。"},{"id":"hw_9_60","source":"hw","sourceLabel":"作業解答","chapterNum":9,"chapterTitle":"第九章 寵物美容網站","label":"主動測試題（實作）","type":"practice","stem":"用第 1 講的四步測試迴圈（預測 → 觸發＋親眼看畫面 → 故意弄壞它 → 問 AI／換一個 AI 當線索），測你做出來的這個網站。逐項做下面動作，每個做出「⚠」就截圖：\n　• 同一個時段訂兩次：按同一位美容師、同一個時段，連按兩次「預約」，看第二次擋不擋；若時段已顯示「已額滿」，再硬送一次，看名額會不會變成負的。→ ☑ 第二次被擋住、名額不會變負／⚠ 同一時段被搶兩次或名額變負就截圖。\n　• 讓狀態亂跳：把一筆預約從「已完成」想辦法切回「已預約」，或從「已取消」再切成「服務中」，對照本講第 4 節那張允許轉移表，看不該開放的按鈕到底開不開放。→ ☑ 不該開的狀態按鈕點不動／⚠ 狀態能亂跳就截圖。\n　• 取消後名額有沒有放回：訂一個時段，再取消，回到時段表看那個名額是回到「可預約」還是卡死消失。→ ☑ 名額回到可預約／⚠ 名額卡死或沒放回就截圖。\n　• 流程走一半重整：填到風險同意那一步按重新整理，看剛填的寵物資料是整碗端走、還是頁面直接壞掉。→ 頁面有提示或合理保留／⚠ 資料無聲消失或頁面壞掉就截圖。\n交三樣：① 你截下的 ⚠ 畫面 ② 你問 AI（或換一個品牌 AI）的話 ③ AI 怎麼判斷、怎麼修。","options":[],"correct":null,"answer":"（參考評分重點）：(1) 是否真的去「觸發」了邊界，不是只看第一眼；(2) 高風險的事（表單／狀態／內容真假）有沒有回到「親手點、親眼看」驗證，而不是信 AI 嘴上說沒事；(3) 截圖＋追問是否具體可操作。"},{"id":"hw_10_61","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第一題","type":"mc","stem":"一位從沒上過私教課、又怕被健身房評判的上班族客人點進個人教練網站，在按下「預約諮詢」之前，他心裡最想找到的是下列何者？","options":["(1) 教練拿過幾面比賽獎牌與證照數量","(2) 一個「帶過跟他一樣身材的平凡人」的學員案例","(3) 最戲劇化的前後對比變身照","(4) 完整的課表與每週訓練菜單"],"correct":1,"answer":"(2)。本講破冰案例的工程師彥齊，要的不是最厲害的教練，是一個「帶過跟他一樣的人」的教練。他真正害怕的是被評判、花錢沒成效、受傷，這三個恐懼比想練出肌肉的欲望更強。所以他翻網站不是找課表，是找一個「平凡人也做到了」的同類見證來說服自己。(1)(3) 反而會放大他的焦慮，(4) 課表是更後面才看的東西。"},{"id":"hw_10_62","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第二題","type":"mc","stem":"根據梅爾等人（Mayer, 1995）提出的信任三支柱，教練「初次諮詢花八成時間傾聽學員的生活、工作型態與舊傷史」，最直接強化的是哪一根柱子？","options":["(1) 能力（你有資格幫助我）","(2) 善意（你在乎我，不只是我的學費）","(3) 正直（你說的話是真的）","(4) 名氣（很多人都認識你）"],"correct":1,"answer":"(2)。信任三支柱裡，善意指的是「你在乎我，不只是我的學費」。花八成時間傾聽學員的生活、工作型態與舊傷史，等於告訴學員「課表是為你設計，不是套通用模板」，這正是善意的具體展現。(1) 能力對應的是證照與科學根據；(3) 正直對應的是案例真實、不過度銷售；(4) 名氣不是本講三支柱之一。"},{"id":"hw_10_63","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第三題","type":"mc","stem":"關於個人教練網站的「行動呼籲」（CTA）設計，下列做法何者最符合本講原則？","options":["(1) 把「立即購買大包課」放在首頁最顯眼處，愈快成交愈好","(2) 把「先了解適配度／預約免費諮詢」放在「立即購買」之前，降低第一次接觸壓力","(3) 只留電話一種聯絡方式，逼客人主動打來才算誠意","(4) 用倒數計時與「今日不買漲價」催促客人立刻下單"],"correct":1,"answer":"(2)。本講明確指出 CTA 應把「先了解適配度」放在「立即購買」之前，因為第一次接觸的學員壓力很大，先降低門檻才能促成諮詢。(1)(4) 是催促立即成交、製造急迫感的做法，正是本講提醒要避開的方向；(3) 只留單一聯絡方式會減少接住下一步的機會。網站的任務是先建立信任、再促成諮詢。"},{"id":"hw_10_64","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第四題","type":"mc","stem":"下列哪一種「學員見證」的呈現方式，對個人教練網站建立信任最有幫助？","options":["(1) 只放最極端的成功變身照，愈誇張愈能吸睛","(2) 把見證者修圖修到完美，讓客人嚮往","(3) 寫清楚學員的起點（年齡、訓練經驗、生活限制）並附上「個人結果不代表保證成果」","(4) 統一寫「世界級訓練品質、非常專業」這類強力肯定"],"correct":2,"answer":"(3)。席亞爾迪尼指出，人在不確定時會看「和自己類似的人怎麼做」，所以學員見證的說服力不來自成果的戲劇化，而來自「見證者和我想不像」。寫清楚起點、並標註「個人結果不代表保證成果」，既能讓同類學員產生共鳴，又避免不實期待。(1)(2) 會造成不切實際的期待與倖存者偏差的傷害；(4) 空泛的強力肯定無法讓人判斷是否適合自己。"},{"id":"hw_10_65","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第五題","type":"tf","stem":"自由教練採取「場租分潤／時薪制使用」的模式，是為了把固定的場地租金，轉化為只在帶課時才產生的變動成本，藉此提升財務彈性。","options":[],"correct":"O","answer":"○。固定工作室一個月租金可能要四萬到八萬，空著的每小時都在燒錢。自由教練改用「場租分潤」或「時薪制使用」，只在帶課時才付場地費（約每小時兩三百元），把固定成本變成可控的變動費用，毛利反而能拉到八成以上。這正是本講第一條商業命脈的核心算法。"},{"id":"hw_10_66","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第六題","type":"tf","stem":"為了讓現金流更穩，教練應該主推「買兩百堂、每堂直接砍六百」的超大包課，把學費提前一次收齊，這是本講鼓勵的良性經營方式。","options":[],"correct":"X","answer":"×。本講把「課時過度銷售、提前套現」列為三大信任底線之一。超大包課對已相信教練、又被折扣吸引的學員很難拒絕，但教練可能在課被消化完之前就轉行、換城市而消失，或用「時間排滿、改期吧」讓課時慢慢耗散，學員既追不回錢也追不回動力。本講強調：真正的好教練不需要靠超大包課填現金流，他靠的是讓學員自願回來再買下一包。"},{"id":"hw_10_67","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第七題","type":"short","stem":"本講提到自由教練的三條商業命脈（場租套利、線上知識資產、學員社群長期價值）。請簡述每一條的意思與背後的算盤。","options":[],"correct":null,"answer":"自由教練的三條商業命脈如下：\n　(1) 場租套利（把場地成本變成變動費用）：不租固定工作室，改與多家場館談場租分潤或時薪制，只在帶課時付費，省下的固定成本投入內容行銷。一堂課收 1,800 元、扣掉場租，毛利能超過八成。\n　(2) 線上知識資產（把知識變成可重複銷售的產品）：一個教練一天最多帶六堂課，天花板清晰。把實體課知識萃取成「21 天居家增肌影音課」這類線上產品，邊際成本幾乎為 0，做一次、賣一千次，還能成為「先買線上課、有效再升級實體私教」的升級路徑。\n　(3) 學員社群長期價值（把情感連結轉成長期合約）：教練的價值不在那六十分鐘，而在每日飲食回饋、LINE 群組鼓勵等課堂外接觸。當學員覺得「這個社群是我維持自律的原因」，續報就不再是捨不得錢，而是離不開——靠的是歸屬感換來的長期穩定收入。"},{"id":"hw_10_68","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第八題","type":"short","stem":"本講列出三種「讓你十年後無法面對學員」的信任底線手法。請任選兩種，說明它各自怎麼傷害學員，以及為什麼不能走這條路。","options":[],"correct":null,"answer":"（任選兩種即可，以下三種供參）：\n　• 底線一：把補充品推薦偽裝成教練建議。學員處在信任的脆弱狀態，傾向相信教練說的話。把「排毒餐」「燃脂膠囊」的推銷包裝成專業建議、教練暗中抽四到六成佣金，學員卻不知道教練在賺他買那包東西的錢。這違反消保法對不實廣告的規定，也毀掉長久經營需要的基本誠信。\n　• 底線二：課時過度銷售、提前套現再消失。用超大包課與深折扣把學費一次收齊，教練卻可能在課消化完前轉行消失，或用「改期吧」讓課時慢慢耗散。學員既追不回錢，也追不回動力。好教練靠的是讓學員自願回來再買，不是靠超大包課填現金流。\n　• 底線三：偽造見證、修圖製造不切實際的期待。前後對比照的差距有一半來自攝影與修圖，不是訓練成果；再加上倖存者偏差（只展示成功的一個、不展示放棄的九個），給學員幾乎不可能達到的期待。沒達標時學員怪自己、不怪教練，傷害的是自我效能感的長期破壞。（結語：我們知道這些手法存在，但選擇不用——要做的是「十年後還抬得起頭的生意」。）"},{"id":"hw_10_69","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"第九題","type":"practice","stem":"請用本講的提示詞讓 AI 工具產出一個個人教練網站的單頁 index.html，存檔後依本講第 5.3 節的檢查項目逐項檢視（首頁第一屏是否說清楚「適合誰、下一步」、課程包是否寫明堂數與有效期限／請假／退費並有耗課記錄概念、成果案例是否避免保證效果或只展示極端成功者、補充品建議是否揭露選購性與服務邊界、手機版能否完成主要行動）。請至少記錄兩個需要修改的地方，以及你打算用的修改句。","options":[],"correct":null,"answer":"（參考評分重點）：本題為實作，無單一標準答案，評分看三件事——(1) 是否完成產出與檢查流程：用本講提示詞產出 index.html、存檔，並以本講第 5.3 節的五個項目逐項檢查（適配與下一步、課程包規則與耗課記錄、成果案例不過度承諾、補充品揭露、手機版可完成主要行動）。(2) 記錄的問題是否具體：例如「課程包只寫了堂數與價格，沒有有效期限與請假規則，學員會擔心買了之後失控」「成果案例只放了一張極端變身照、沒有寫學員起點」「補充品段落沒說明是否選購、是否有利益關係」「手機版諮詢表單按鈕和下方文字重疊」屬具體；「不好看」「怪怪的」過於籠統。(3) 修改句是否可操作：例如「請在每個課程包加上有效期限、請假與改期規則、退費規則，並加一個『剩餘堂數查詢』的耗課記錄說明」「請把成果案例改成含『學員起點、目標、期間、方法、結果、限制』六個欄位，並加上『個人結果不代表保證成果』」「請補上補充品揭露：補充品為選購、是否購買不影響課程安排，並加上非醫療聲明」。並確認修改後其他區塊沒有被弄壞、手機版仍可正常完成預約諮詢。"},{"id":"hw_10_70","source":"hw","sourceLabel":"作業解答","chapterNum":10,"chapterTitle":"第十章 個人教練網站","label":"主動測試題（實作）","type":"practice","stem":"用第 1 講的四步測試迴圈（預測 → 觸發＋親眼看畫面 → 故意弄壞它 → 問 AI／換一個 AI 當線索），測你做出來的這個網站。逐項做下面動作，每個做出「⚠」就截圖：\n　• 剩餘堂數的減法：找「已購 10、已上 3、剩 7」這類數字 → 自己拿計算機核一遍 → 再逐頁（首頁卡片、課程包說明、耗課示範）用 Ctrl/⌘+F 搜同一個堂數 → ☑ 三處數字一致就過；⚠ 對不上就截圖。\n　• 過期還能約：找一個標「即將到期／已逾期」的課包 → 看它有沒有同時還掛著「可預約」按鈕 → ☑ 逾期被擋住就過；⚠ 逾期該擋卻沒擋（狀態機破了）就截圖。\n　• 同一格約兩次：同一個時段、同一份課包，連按兩次預約 → 看第二次擋不擋、剩餘堂數有沒有被扣兩次 → ☑ 第二次被擋、堂數只扣一次就過；⚠ 沒擋或被扣兩次就截圖。\n　• 保證成果與利益揭露：用 Ctrl/⌘+F 搜「保證」「100%」「一定瘦」，看案例有沒有偷偷承諾；再搜補充品段落有沒有「選購、不影響課程」這句（AI 很愛把這條安全聲明漏掉）→ ☑ 沒有違規承諾且揭露句還在就過；⚠ 有保證字眼或漏掉揭露句就截圖。\n提醒：高風險全在看不見的數字——剩餘堂數、到期狀態、退費金額。AI 說「都對了」不算數，回畫面親手核過才算；真錢刷卡那段交給專業金流，別假裝測過。\n交三樣：① 你截下的 ⚠ 畫面 ② 你問 AI（或換一個品牌 AI）的話 ③ AI 怎麼判斷、怎麼修。","options":[],"correct":null,"answer":"（參考評分重點）：(1) 是否真的去「觸發」了邊界，不是只看第一眼；(2) 高風險的事（金流／狀態／扣款）有沒有回到「親手點、親眼看」驗證，而不是信 AI 嘴上說沒事；(3) 截圖＋追問是否具體可操作。"},{"id":"hw_11_71","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第一題","type":"mc","stem":"民宿訂房網站和前面學過的形象網站（例如咖啡廳網站）最關鍵的差別是下列何者？","options":["(1) 民宿網站一定要用更漂亮的首圖","(2) 民宿網站是「功能型網站」，要處理房況、訂單與狀態，做錯可能讓同一間房同天被兩組客人訂走","(3) 民宿網站不需要手機版","(4) 民宿網站不必放真實照片"],"correct":1,"answer":"(2)。形象網站（咖啡廳）主要是「展示資訊」，按鈕做錯頂多多少接一通電話；民宿訂房網站是本課程第一個「功能型網站」，要處理資料、狀態與流程——哪間房哪天可訂、付款前是否保留、付款與取消後房況如何同步。一旦做錯，可能造成超賣，讓同一間房同一天被兩組旅客訂走，後果遠比形象網站嚴重。(1)(4) 是形象網站也要做的事，並非關鍵差別；(3) 完全錯誤，手機版對訂房尤其重要。"},{"id":"hw_11_72","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第二題","type":"mc","stem":"旅客送出訂房、正在付款的那段時間，這間房當天的房況最適合設成下列哪一個狀態？","options":["(1) 可訂","(2) 保留中","(3) 已預訂","(4) 清潔中"],"correct":1,"answer":"(2)。旅客送出訂房、正在付款的這段時間，若房間還顯示「可訂」，另一個人同時下單就會超賣。正確做法是送出訂房就先把房間鎖一段時間（例如 15 分鐘），這個狀態叫「保留中」；付款成功才轉「已預訂」，逾時未付款則釋放回「可訂」。(1) 可訂會造成兩人同搶；(3) 已預訂是付款成功或房東確認後的狀態，太早；(4) 清潔中是旅客退房後的狀態，與此無關。"},{"id":"hw_11_73","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第三題","type":"mc","stem":"關於「付款成功頁」與「金流通知 webhook」，下列敘述何者正確？","options":["(1) 只要客人看到付款成功頁，系統就能確定收到錢","(2) 付款成功頁只能當使用者體驗提示，系統要以金流商主動通知的 webhook 做為確認付款的主信源","(3) webhook 和成功頁功能完全一樣，留一個即可","(4) 第一版原型不能做付款成功頁，否則違法"],"correct":1,"answer":"(2)。付款返回頁（成功頁）是旅客付款後被導回網站看到的畫面，可能被關掉、重整或被人偽造，只能當「使用者體驗提示」。金流公司主動通知網站付款結果的 webhook 才是系統確認付款的主信源，正式系統還要驗證金流商的簽章。(1) 只信成功頁會收不到錢卻以為成交；(3) 兩者分工不同，不可互相取代；(4) 第一版原型應該做成功頁與失敗頁來呈現流程，只是要標明「付款模擬、未串接」，並非不能做。"},{"id":"hw_11_74","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第四題","type":"mc","stem":"下列關於民宿官網「直訂」與 OTA 平台（如 Booking.com、Airbnb）關係的描述，何者最恰當？","options":["(1) 有了官網就該完全停用 OTA，避免被抽成","(2) 官網與 OTA 講一樣的話、給一樣的價，客人才不會混淆","(3) 讓 OTA 負責拉新客流量，官網負責留住回頭客，兩者分工而非互相取代","(4) OTA 抽成高，所以官網價格一定要比 OTA 貴才划算"],"correct":2,"answer":"(3)。官網直訂不是要取代平台，而是分工——OTA 能帶來新流量但會抽成、綁住評價與客戶資料，所以讓平台負責「拉新」，官網負責「留存」回頭客。(1) 完全停用 OTA 會失去重要的新客來源；(2) 官網的價值正是用直訂優惠（例如比平台省 8%）與在地附加價值做出差異，講一樣的話就沒有理由直訂；(4) 官網價格通常會比 OTA 更優惠（省下抽成），不是更貴。"},{"id":"hw_11_75","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第五題","type":"tf","stem":"民宿系統裡，「檜木雙人房」這種房型（RoomType）和編號 201、202 的實際房間（Room）是同一個東西，記成一筆就好，不必分開。","options":[],"correct":"X","answer":"×。RoomType（房型）是對外顯示、給旅客比較與選擇的類別，例如「檜木雙人房」；Room（房間）是實際可出租的單位，例如 201、202。兩者必須分開：若「檜木雙人房」實際有三間，系統裡就要有三個房間，否則賣出一間可能誤判整個房型沒了（少賣），或反過來把三間當一間賣造成超賣。這是初學者最容易忽略、卻最關鍵的資料設計分別。"},{"id":"hw_11_76","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第六題","type":"tf","stem":"民宿訂房原型若還沒有資料庫與金流，網站仍可寫成「即時訂房已完成」，因為客人看了會比較安心。","options":[],"correct":"X","answer":"×。內容誠實是功能型網站的底線。若還沒有資料庫與金流，把網站寫成「即時訂房已完成」就是偽裝系統能力，客人匯款後可能根本沒被保留或確認，反而製造糾紛。正確做法是誠實改寫，例如「送出後，我們會在 2 小時內確認房況並回覆」。這句雖然不如即時訂房方便，但誠實，且符合「可以包裝、不能偽裝」的原則。"},{"id":"hw_11_77","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第七題","type":"short","stem":"請說明民宿訂房網站為什麼「不能只做一個聯絡表單」，並列出真正的訂房系統至少要做到哪三件事。","options":[],"correct":null,"answer":"只做「我要訂房」聯絡表單的問題在於——表單只負責收資料，不保證房況。送出後房東還得人工確認日期、是否撞單、人數與加價，客人一多就容易超賣或漏回，也無法在客人選日期的當下就告訴他「這天還有沒有房」。真正的訂房系統至少要做到三件事：(1) 日期與房況：能依房間、日期、人數查出某天某間房是否可售，已訂或封鎖的日期要顯示不可選。(2) 訂單與付款：能產生訂單（含訂單編號、總價、取消規則、付款期限），並用付款狀態把「待付款、已確認、已取消、已退款」接起來。(3) 後台與管理：讓房東在日曆上鎖日期、改房價、查訂單、處理退款，因為房價、房況、維修日、退款都會變，沒有後台房東很快就卡住。"},{"id":"hw_11_78","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第八題","type":"short","stem":"民宿訂房常用「階梯式取消政策」（愈早取消、退愈多）。請說明它想解決旅客的什麼心理，並舉出兩個不同距離入住日的退款比例範例。","options":[],"correct":null,"answer":"階梯式取消政策要解決的是旅客的「損失趨避」心理——人對「付了錢卻拿不回來」的損失，比對等值的獲得更敏感，所以太硬的取消政策（例如一律不退）會讓旅客在按下訂房前就停手。階梯式做法用「愈早取消、退愈多」來平衡旅客的安全感與房東的機會成本，而且規則寫清楚，比看似彈性卻要私訊詢問更能建立信任。範例（任舉兩個距離入住日的退款比例皆可）：\n　• 入住日 30 天以上取消，退款 100%（行程還早，給旅客信心）。\n　• 入住日前 3 天內取消，退款 0% 或僅保留延期（房東很難再把房間賣出去）。（中間如 14 到 30 天退 75%、7 到 14 天退 50% 亦為合理答案。）"},{"id":"hw_11_79","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"第九題","type":"practice","stem":"請用本講第一輪的提示詞，讓 AI 工具產出一個民宿訂房網站 index.html，存檔後用瀏覽器打開，依本講的驗收清單至少檢查「日期查詢（過去日期與已訂日期不可選）」「計價邏輯（總價會隨晚數改變）」「付款流程（標明是付款模擬）」三項，記錄每一項目前是否通過，並針對未通過或不夠好的地方各寫一句你打算用的修改提示詞。","options":[],"correct":null,"answer":"（參考評分重點）：本題為實作，無單一標準答案，評分看三件事——\n　(1) 是否完成產出與依清單檢查的流程：用本講第一輪提示詞產出 index.html、存檔、用瀏覽器打開，並針對指定三項逐一記錄「通過／不通過」，而不是只說「做好了」。\n　(2) 檢查記錄是否對準功能型網站的要害：\n　　• 日期查詢——是否「過去日期不可選」且「已預訂日期不可選」（只擋過去、不擋已訂仍算不通過）。\n　　• 計價邏輯——總價是否會隨晚數改變，最好還能看見週末價或加人費（總價固定不變即不通過）。\n　　• 付款流程——是否清楚標明「付款模擬、未串接真實金流」，且有成功與失敗兩種畫面（假裝已串接真金流即不通過）。\n　(3) 修改提示詞是否具體可操作：例如「請讓日期選擇器擋掉今天以前的日期，並把已預訂日期標成灰色不可點」「請依晚數乘以平日或週末價計算總價並即時顯示，加人時加上加人費」「請把付款按鈕改成『付款模擬』，明確標示尚未串接真實金流、不收信用卡資料」屬具體；「修一下日期」「讓它更好用」過於籠統。並確認修改完後其他區塊（房型列表、訂房摘要）沒有被弄壞。"},{"id":"hw_11_80","source":"hw","sourceLabel":"作業解答","chapterNum":11,"chapterTitle":"第十一章 民宿訂房網站","label":"主動測試題（實作）","type":"practice","stem":"用第 1 講的四步測試迴圈（預測 → 觸發＋親眼看畫面 → 故意弄壞它 → 問 AI／換一個 AI 當線索），測你做出來的這個網站。民宿訂房是會「卡房況、動到錢」的系統（風險高），AI 最危險的不是做不出來，是做出一個看起來能訂、其實會超賣的東西。逐項做下面動作，每個做出「⚠」就截圖：\n　• 同一晚訂兩次（超賣）：按 → 把同一間房同一晚的訂房流程跑兩遍。看什麼 → 第二次該被擋下。☑ 第二次被擋／⚠ 兩筆都送得出去就截圖。\n　• 滿房還能不能訂：按 → 把某一晚標成已預訂後再去點它。看什麼 → 是真的鎖死、無法送出。☑ 鎖死不可訂／⚠ 照樣讓你送出就截圖。\n　• 取消後房況有沒有放回：按 → 訂一筆、再取消它。看什麼 → 那一晚有沒有從「已預訂」變回「可訂」。☑ 放回可訂／⚠ 卡在那賣不掉就截圖。\n　• 流程走一半按重整：按 → 填到付款模擬那步把瀏覽器重整或關掉。看什麼 → 訂單變「未付」「已取消」而不是假裝「已成立」（付款返回頁說成功不算數，房況本身才算數）。☑ 狀態誠實／⚠ 假裝已成立就截圖。\n　• 金額逐頁核對：按 → 自己拿計算機把晚數、週末價、加人費算一次。看什麼 → 比對摘要頁金額。☑ 對得上／⚠ 對不上就截圖。\n這些 AI 都會嘴它做好了，它是被告不是法官，畫面才是證據。你只做動作、看畫面、不下結論；判斷可以丟回給 AI 修，但「有沒有超賣、訂單狀態誠不誠實、金額對不對」這幾件畫面說了算。真錢刷卡那段交給專業，本講是付款模擬，別假裝測過真金流。\n交三樣：① 你截下的 ⚠ 畫面 ② 你問 AI（或換一個品牌 AI）的話 ③ AI 怎麼判斷、怎麼修。","options":[],"correct":null,"answer":"（參考評分重點）：(1) 是否真的去「觸發」了邊界，不是只看第一眼；(2) 高風險的事（金流／狀態／扣款）有沒有回到「親手點、親眼看」驗證，而不是信 AI 嘴上說沒事；(3) 截圖＋追問是否具體可操作。"},{"id":"hw_12_81","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第一題","type":"mc","stem":"一位媽媽深夜替國三孩子找數學家教，根據本講，她付錢那一刻心裡真正在買的是下列何者？","options":["(1) 學歷最高的那位老師","(2) 一份「如果孩子最後沒考好，那不是我的責任」的盡責憑證","(3) 全站最便宜的時薪方案","(4) 評分剛好滿五顆星的老師"],"correct":1,"answer":"(2)。本講最核心的觀念是「家教平台解決的往往不是學習問題，而是家長的責任焦慮」。那位媽媽從頭到尾找的不是「教得好的老師」，而是「如果孩子最後沒考好，我不會怪自己」的安心感——這是情感性的自我保護，不是功能性的採購。(1) 學歷高不等於會教，反而觸發「但他能教我的孩子嗎」的疑慮；(3)(4) 是單一條件，無法回應她真正的恐懼。平台賣的是一份「盡責的憑證」。"},{"id":"hw_12_82","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第二題","type":"mc","stem":"依本講「信任三支柱」（資歷、善意、誠信），下列何者最能傳達老師的「善意」？","options":["(1) 在卡片上標出「臺大醫學系」","(2) 列出時薪與可授課地區","(3) 放一段老師實際帶學生解題、被問「為什麼」時如何回應的試教影片","(4) 把評語全部設定成五顆星好評"],"correct":2,"answer":"(3)。信任三支柱中，資歷（Ability）來自學歷與任教記錄，善意（Benevolence）最直接的訊號就是試教影片——語速、耐心、被問到「為什麼」時的反應，是任何文字都替代不了的。(1) 屬於資歷，且只有資歷會讓家長停在「我知道他很優秀」；(2) 是基本條件資訊；(4) 清一色五星反而觸發警覺，傷的是誠信而非展現善意。三條都做到，家長才會走到「我願意讓他進我家」。"},{"id":"hw_12_83","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第三題","type":"mc","stem":"關於本講教師卡片「審核狀態」的設計，下列敘述何者正確？","options":["(1) 為了衝師資數量，學歷證明只要有自拍學生證就標示「已驗證」","(2) 卡片只要寫名校與高分即可，審核狀態是多餘的裝飾","(3) 卡片應呈現「待補資料／審核中／已驗證／未通過」這類具體審核狀態，讓家長看到平台到底查了什麼","(4) 審核狀態只要寫「師資審核嚴格」一句話就夠了"],"correct":2,"answer":"(3)。審核狀態要被「看見」且「具體」，家長才知道平台到底做了什麼。卡片應呈現「待補資料 → 審核中 → 已驗證 ↘ 未通過」這類可辨識的狀態，而不是只寫名校與高分。(1) 不深查就標「已驗證」正是本講「底線三：師資審核的眼睛閉起來」，會讓未經實質審核的陌生人進入家庭；(2) 把審核狀態當裝飾，等於放掉最關鍵的信任證據；(4) 「師資審核嚴格」是空話，本講強調要的是「上傳學歷、電話面試、良民證」這類具體環節。"},{"id":"hw_12_84","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第四題","type":"mc","stem":"根據 Iyengar 與 Lepper 的「果醬實驗」與本講「選擇超載」的觀念，家教平台的搜尋結果頁面應如何設計，較能促成媒合？","options":["(1) 一次列出所有符合條件的五十位老師，讓家長有最多選擇","(2) 依科目、地區、預算、時段與審核狀態先篩選，只呈現 3 到 5 位最匹配的老師","(3) 隨機排列老師以示公平","(4) 不預設任何篩選，把所有條件都交給家長自己設定"],"correct":1,"answer":"(2)。果醬實驗顯示選項過多時，人的直覺反應不是「挑最好的」而是「不要做決定」。放到家教平台，一次跳出五十位老師，家長的念頭是「明天再看好了」；精選 3 到 5 位反而更能促成媒合。所以平台應先依科目、地區、預算、時段與審核狀態縮小選項。(1) 製造選擇超載；(3) 隨機排列無助於匹配；(4) 把篩選負擔全丟給家長，仍解不了選項過多的問題。"},{"id":"hw_12_85","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第五題","type":"tf","stem":"家教媒合平台的邊際成本幾乎為 0，且同時向家長端（案件刊登費）與老師端（介紹費）收費，因此一個媒合成功的案件可從兩端同時抽取代價。","options":[],"correct":"O","answer":"○。純數位媒合平台沒有人力、空間、庫存，每多一筆媒合的邊際成本幾乎是 0，毛利率接近九成。它最聰明的地方是同時向兩邊收錢——家長端繳案件刊登費讓老師看到需求並報名，老師端在成功媒合後繳出前一到兩週薪資做為介紹費。兩端加總，一個媒合成功的案件可收兩千到四千元。本題敘述與本講一致，正確。"},{"id":"hw_12_86","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第六題","type":"tf","stem":"家長在媒合流程中送出需求後，網站只要顯示「已送出」就完成任務了，不需要呈現「已推薦／試教安排中／試教完成／媒合成功」等狀態。","options":[],"correct":"X","answer":"×。媒合不是「搜尋結果」，而是一連串狀態變化。網站若只顯示「已送出」就結束，家長不知道平台到底做了什麼，也不知道自己在等誰。正確做法是把「待推薦 → 已推薦 → 試教安排中 → 試教完成 → 媒合成功」（以及老師拒絕／家長取消／重新推薦等分支）做成看得見的狀態條，讓家長對流程有預期。送出表單後就沒有下文，正是本講提醒要避免的斷點。"},{"id":"hw_12_87","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第七題","type":"short","stem":"本講提到家教平台除了「媒合費」之外，還有「數據變現」與「師資等級制（保證金）」兩層收益。請簡述這兩層各自是怎麼賺錢的。","options":[],"correct":null,"answer":"除了媒合費，本講提到的兩層額外收益是：(1) 數據變現：平台在媒合過程中累積出一份教育需求的細粒度地圖——哪個學區、哪個年級、哪個學科需求最集中，家長願意為一堂課付多少，是補弱科還是拉強科。這份資料脫敏之後，成為補習班、教材出版商、留學顧問公司願意付費的廣告投放依據。家長以為自己在用中立的媒合平台，行為資料卻已成為另一個商業系統的原料，平台因而是教育產業鏈的「流量批發商」。(2) 師資等級制（保證金）：平台設計「VIP 老師／認證師資」制度，加入可獲得優先派案、曝光置頂與認證標章，代價是預繳保證金或年費。對老師來說不加入就輸給競爭者，不得不接受；對平台來說，這些預繳資金形成龐大現金池，而且願意繳錢的往往是認真投入的優質師資——等於用成本替平台篩出最好的老師，再用他們築起師資壁壘。"},{"id":"hw_12_88","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第八題","type":"short","stem":"本講列出三條「信任底線」（不能做的操作）。請任選兩條說明它的做法，並各說明它為什麼會傷害家長或整個行業。","options":[],"correct":null,"answer":"（任選兩條即可，以下三條皆列出供對照）\n　• 底線一：虛假師資與誘餌式刊登。做法是刊登一批學歷顯赫、收費低廉的假老師（臺大醫科、每小時五百元）當誘餌，家長點進去表示意願後，平台改推銷資歷平庸、收費正常的老師。傷害在於：這不只是廣告不實，更污染整個行業的資訊池——下次家長看到「臺大畢業、每小時六百元」，第一反應變成懷疑而非信任，燒掉的是整個市場的信任土壤。\n　• 底線二：霸王條款與轉嫁風險。做法是合約藏一條「家長查閱老師聯絡方式後，費用即不退還」。但查看聯絡資料不代表媒合成功、不代表老師有空、不代表試教成功。傷害在於：它把所有媒合風險從平台移轉給家長，違反消費者保護法對定型化契約的公平原則，把「替你找到合適老師」的承諾偷換成「替你找到可以看的老師」。\n　• 底線三：師資審核的眼睛閉起來。做法是為了衝師資數量，對學歷證明不深查，手持學生證的自拍、掃描版畢業證書都不去學校系統核實。傷害在於：素人進入家庭，孩子對原本還可以的科目產生厭倦；更深一層，一個未經實質審核的成年陌生人進入有青春期孩子的家庭，這個安全隱患不是一句「我們努力審核」能消除的。"},{"id":"hw_12_89","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"第九題","type":"practice","stem":"請用本講 5.1 的提示詞，讓你選用的 Vibe Coding 工具產出一個家教媒合網站 index.html。產出後依 5.3 的檢查清單逐條核對（家長需求欄位、教師卡片審核狀態、精選控制在 3 到 5 位、媒合狀態條、費用與替換規則），再用手機寬度打開檢查單欄版面，記錄至少兩個需要修改的地方與你打算用的修改句。","options":[],"correct":null,"answer":"（參考評分重點）：本題為實作，無單一標準答案，評分看三件事——\n　(1) 是否完成產出與檢查流程：用 5.1 提示詞產出 index.html、存檔，並依 5.3 清單逐條核對——家長需求是否含年級／科目／地區／預算／時段；教師卡片是否有審核狀態而非只寫名校或高分；精選是否控制在 3 到 5 位；媒合流程是否有狀態條而非送出即結束；費用、試教、取消與替換老師規則是否清楚；最後以手機寬度打開確認是單欄版面。\n　(2) 記錄的問題是否具體：例如「教師卡片只寫學歷與高分，沒有審核狀態」「媒合流程送出後沒有狀態條，看不出在等誰」「篩選一次跳出八位老師，超過 3 到 5 位上限」屬具體；「不好看」「怪怪的」過於籠統。\n　(3) 修改句是否可操作：例如「請在每張教師卡片加上『待補資料／審核中／已驗證』的審核狀態標籤，並把『已驗證』改成顯示驗證了哪幾項（學歷、電話面試、良民證）」「請把精選教師限制在最多五位，並在每位下方顯示一句匹配理由而不是只顯示分數」「請把媒合流程做成『已推薦 → 試教安排中 → 試教完成 → 媒合成功』的橫式狀態條」。並確認修改後不會出現假學歷、保證進步等誇大文案。"},{"id":"hw_12_90","source":"hw","sourceLabel":"作業解答","chapterNum":12,"chapterTitle":"第十二章 家教媒合網站","label":"主動測試題（實作）","type":"practice","stem":"用第 1 講的四步測試迴圈（預測 → 觸發＋親眼看畫面 → 故意弄壞它 → 問 AI／換一個 AI 當線索），測你做出來的這個網站。逐項做下面動作，每個做出「⚠」就截圖：\n　• 排程衝突：挑同一位老師、同一個試教時段，連續安排兩次。按哪裡 → 在教師卡片點「預約試教」、選同一天同一時段、再用另一個家長身分重排同一格 → 看什麼 → 第二次有沒有被擋下、會不會兩個家長排到同一個時間。☑ 第二次擋下或提示衝突／⚠ 兩筆都排進去就截圖。\n　• 空結果：篩到一個沒人符合的條件（例如某科目＋低到沒人接的預算）。按哪裡 → 在篩選列把科目和預算設成不可能滿足的組合、套用 → 看什麼 → 它是老實顯示「目前沒有符合的老師」，還是硬湊，甚至生出一位本來不存在的假老師。☑ 顯示「沒有符合的老師」／⚠ 硬湊或冒出新老師就截圖。\n　• 上限沒守住：故意把篩選放到很寬。按哪裡 → 把篩選條件全部清空或設到最寬、套用 → 看什麼 → 精選教師有沒有守住「最多 3 到 5 位」的上限，會不會一次倒一長串出來。☑ 仍只顯示 3 到 5 位／⚠ 一次倒一長串就截圖。\n　• 狀態回退：媒合流程走到一半按重整。按哪裡 → 把媒合流程點到「試教安排中」或更後面、按瀏覽器重整（F5／⌘+R）→ 看什麼 → 狀態條是停在原處，還是整個跳回「待推薦」。☑ 停在原處／⚠ 跳回起點就截圖。\n　• 編造查核：回畫面親眼看教師的學歷、良民證、推薦人是不是 AI 自己編的。按哪裡 → 用 Ctrl/⌘+F 在頁面上搜那串學歷或推薦人文字 → 看什麼 → 頁面上對得上就是真的有寫，對不上就是它捏造的。☑ 文字對得上／⚠ 搜不到、對不上就截圖。\n交三樣：① 你截下的 ⚠ 畫面 ② 你問 AI（或換一個品牌 AI）的話 ③ AI 怎麼判斷、怎麼修。","options":[],"correct":null,"answer":"（參考評分重點）：(1) 是否真的去「觸發」了邊界，不是只看第一眼；(2) 高風險的事（金流／狀態／扣款）有沒有回到「親手點、親眼看」驗證，而不是信 AI 嘴上說沒事；(3) 截圖＋追問是否具體可操作。"},{"id":"hw_13_91","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第一題","type":"mc","stem":"一位不懂機械的車主，站在報價單前最深層的恐懼是下列何者？","options":["(1) 怕花到比別家貴一點的錢","(2) 怕被當成「不懂的人」而資訊不對稱下被坑，甚至維修瑕疵危及行車安全","(3) 怕保養廠的地址不好停車","(4) 怕技師的證照數量不夠多"],"correct":1,"answer":"(2)。車主進廠前心裡已跑完一份恐懼清單，核心不是價格，而是「資訊不對稱下的被坑殺感」——他不懂機械、無力反駁，怕被看扁；再加上副廠件充原廠的黑箱疑慮，以及最深、最少說出口的「維修瑕疵帶來的生命威脅」（高速熄火、家人也在車上）。(1) 價格只是表層；(3)(4) 都不是他真正在意的線索。保養廠賣的不是技術，是「讓一個對機械陌生的人不會有被騙的感覺」。"},{"id":"hw_13_92","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第二題","type":"mc","stem":"根據本講，一家有競爭力的保養廠，其營收結構最符合下列何者？","options":["(1) 工資是主要利潤來源，零件只是附帶收入","(2) 工資與零件各占一半，兩者毛利相同","(3) 零件收入應占整體營收六成以上，因為工資受公會牌價壓縮、零件毛利空間大","(4) 免費健檢是主要獲利來源，零件與工資都只是成本"],"correct":2,"answer":"(3)。工資受公會牌價與市場行情壓縮，毛利有限；零件不一樣，老手以「比原廠便宜」仍能維持百分之一百五十到兩百以上的毛利。結構上，有競爭力的保養廠零件收入應占整體營收六成以上。所以是「工資讓廠家活著，零件讓廠家賺錢」，(1)(2) 把關係弄反或弄平了；(4) 免費健檢是獲客工具不是直接獲利來源。"},{"id":"hw_13_93","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第三題","type":"mc","stem":"關於本講「先報價、後動工」這條規則在網站上的意義，下列敘述何者正確？","options":["(1) 只要把價格寫在頁面上就算做到透明，動工流程不必交代","(2) 把超出討論範圍的項目在動手前先確認，等於把決策權還給車主，是信任的核心機制","(3) 為了效率，常規項目可以先做完再一次告知車主","(4) 報價只要技師心裡有底即可，不需要白紙黑字的工單"],"correct":1,"answer":"(2)。「先報價、後動工」的關鍵不是把價格貼出來而已，而是「報價確認」這個動作——保養廠不能在沒有車主同意下自行加項目，超出討論範圍的就要動手前先確認，等於把決策權還給車主。一次未經同意的加項就會讓信任破裂。(1)(3)(4) 都把這條規則弱化成形式或便宜行事，違背了它的本意。"},{"id":"hw_13_94","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第四題","type":"mc","stem":"依信號理論（Michael Spence, 1973），下列何者是「作弊成本最高」、最能建立信任的信號？","options":["(1) 在官網刊登「絕不使用副廠件」的文字聲明","(2) 把所有技師的證照框掛滿廠門口","(3) 維修中主動用 LINE 傳零件拆解照片、新舊件並排給車主看","(4) 提供口頭三個月保固承諾"],"correct":2,"answer":"(3)。信號理論指出，資訊不對稱時，賣家要讓買家相信品質，就得提供「作弊成本極高」的信號。全透明的「LINE 維修直播」對誠實技師成本幾乎為 0，對打算換劣質件的技師卻是一道過不了的門——這正是它能建立信任的機制。(1)(4) 是口頭或文字承諾，作弊成本低、容易說空話；(2) 掛證照只證明資格，與當下這台車的施工誠實與否無關。"},{"id":"hw_13_95","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第五題","type":"tf","stem":"保養網站的提醒文字，應該用「再不換胎你就完了」這類強烈警告來提高轉換，因為損失規避代表把話說得愈可怕，車主愈願意付錢。","options":[],"correct":"X","answer":"×。損失規避是說「人對損失的痛苦大約是等值獲得喜悅的兩倍」，所以把支出放進「避免損失」框架（例如雨天煞車距離延長、爆胎後修車加醫療費遠超現在換胎）比放進「獲得好處」框架更有效——但這是「呈現同一筆事實的角度」，不是「把話說得愈可怕愈好」。本講提醒文字要避免恐嚇、以「上次記錄」為據、保留彈性（若近期已在他處保養可忽略）。恐嚇式語言反而會破壞信任。"},{"id":"hw_13_96","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第六題","type":"tf","stem":"在 Vibe Coding 的工作流裡，跟 AI 協作做汽車保養網站，重點不是請它「做一個漂亮網站」，而是先把業態需求、頁面模組、資料欄位、流程規則與驗收標準說清楚，再讓它產出第一版。","options":[],"correct":"O","answer":"○。本講明說 AI 協作不是請它「做一個漂亮網站」，而是把業態需求、頁面模組、資料欄位、流程規則與驗收標準說清楚，再讓它產出第一版。當你能說清楚資料、流程、信任與風險，AI 才會從模板生成器變成真正的協作夥伴；說不清楚，它就只會產出表面文案。"},{"id":"hw_13_97","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第七題","type":"short","stem":"本講提到保養廠「三條商業邏輯」——零件毛利、預防性里程管理、免費健檢轉化。請各用一句話說明每一條是怎麼賺到錢或留住客人的。","options":[],"correct":null,"answer":"三條商業邏輯——(1) 零件毛利是利潤引擎：工資受公會牌價壓縮、賺不多；零件即使「比原廠便宜」仍能維持百分之一百五十到兩百以上毛利，且消費者幾乎沒有參照點，所以零件才是真正賺錢的地方。(2) 預防性里程管理留住長期金額：老手為每輛車建檔（車型、里程、上次換過什麼、下次該注意的），在胎深、電瓶逼近臨界時以「安全性」為由主動提醒，把車主的年度保養金額從基礎的四千到六千元推升到兩萬元以上。(3) 免費健檢轉化獲客：用技師二三十分鐘工時，換到儀器出具的白紙黑字數據（如「電瓶充電效率剩百分之六十八」），車主對儀器的抵抗力遠低於口頭說詞，執行良好者「建議維修轉化率」可達五成到六成以上。"},{"id":"hw_13_98","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第八題","type":"short","stem":"本講列出三種「無法面對自己鏡子」的黑暗手法（刻意製造故障、以副廠件充原廠、幽靈保養與虛報工項）。請任選其中兩種，分別說明它除了欺騙金錢之外，還帶來什麼額外代價。","options":[],"correct":null,"answer":"（任選兩種，以下三種供對照）——\n　• 刻意製造故障：除了詐財，避震器或冷卻水管被動手腳會直接威脅行車安全（穩定性下降、引擎過熱），臺灣《消費者保護法》對故意損害最高可請求三倍懲罰性賠償，造成傷亡還有刑事責任；而真正的代價是「你一輩子要帶著這件事睡覺」。\n　• 以副廠件充原廠、按原廠收費：不只是金錢上的欺騙，正時皮帶、水泵這類「更換頻率低、單價高、外觀難辨」的零件一旦以劣質件替代，斷裂後果是引擎報廢，而且發生當下車主正在路上，安全代價極高。\n　• 幽靈保養與虛報工項：客戶進不去施工區、不知道要驗收什麼，廠家可能只加幾瓶添加劑就收四千塊；一旦留下「加了積碳清洗引擎燈還是亮」的評論，乘以 Google Map 的可見性，會造成可以計算的長期客源損失。"},{"id":"hw_13_99","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"第九題","type":"practice","stem":"請用本講 5.1 的提示詞讓 AI 工具產出一個汽車保養網站 index.html，存檔後依本講 5.3 的檢查清單，特別針對「估價單能否區分零件、工資與車主同意狀態」「是否能記錄保養完成項目與下次提醒條件」兩項逐一驗收，記錄至少兩個需要修改的地方與你打算用的修改句。","options":[],"correct":null,"answer":"（參考評分重點）：本題為實作，無單一標準答案，評分看三件事——\n　(1) 是否完成產出與針對性檢查：用 5.1 提示詞產出 index.html、存檔，並依 5.3 清單驗收，重點落在「估價單能否分列零件／工資／車主同意狀態」與「能否記錄完成項目與下次提醒條件」這兩個本講核心功能，而不是只看版面漂不漂亮。\n　(2) 記錄的問題是否具體：例如「估價單只列總價，沒有把零件和工資分欄」「沒有『待確認／已同意／暫緩』的狀態欄」「保養記錄沒有里程欄位，無法推算下次提醒」屬具體；「感覺不夠專業」過於籠統。\n　(3) 修改句是否可操作：例如「請把估價單改成『項目／零件／工資／小計／狀態』五欄，狀態用『已同意、待確認、車主暫緩』三種」「請在保養記錄區加上里程欄，並依里程提醒（距上次 5,000 公里）自動產生下次提醒文字，且文字保留『若近期已在他處保養可忽略』的彈性、避免恐嚇」。並確認修改後手機版仍能完成主要行動、文字與按鈕不重疊。"},{"id":"hw_13_100","source":"hw","sourceLabel":"作業解答","chapterNum":13,"chapterTitle":"第十三章 汽車保養網站","label":"主動測試題（實作）","type":"practice","stem":"用第 1 講的四步測試迴圈（預測 → 觸發＋親眼看畫面 → 故意弄壞它 → 問 AI／換一個 AI 當線索），測你做出來的這個網站。逐項做下面動作，每個做出「⚠」就截圖：\n　• 同一個時段訂兩次。按哪裡：挑一個本週時段送出預約，再用同樣車牌、同樣時段送第二次。看什麼：第二次應該被擋下或顯示「已額滿」。☑ 第二次被擋＝過；⚠ 兩筆都成立＝這個名額是假的，截圖。\n　• 滿了還能不能繼續訂。按哪裡：把某時段名額點到顯示額滿。看什麼：額滿後那顆預約按鈕有沒有被鎖住。☑ 按鈕鎖住、送不出去＝過；⚠ 照樣讓你送出＝截圖。\n　• 報價單金額逐列核對。按哪裡：拿計算機把每一列的「零件＋工資」自己加一次。看什麼：對不對得上那一欄「小計」與最後總額。☑ 每列、總額都兜得攏＝過；⚠ 有一列或總額兜不攏（AI 很常算錯一列卻給漂亮總數）＝截圖。\n　• 預約表單故意亂填。按哪裡：車牌欄填中文、里程欄填「abc」、必填欄全留空，直接按送出。看什麼：表單認不認得、擋不擋。☑ 擋下並提示哪裡要改＝過；⚠ 照單全收、當成正常預約＝截圖。\n這頁高風險的地方是預約名額與報價金額這兩件畫面看不出真假的事：名額像有控管、其實沒鎖，金額像加好了、其實兜不攏。這兩件別只問 AI——它幾乎一定回「做好了」，要回畫面親手訂第二次、親手用計算機加一次才算數。AI 是被告不是法官，畫面才是證據。\n交三樣：① 你截下的 ⚠ 畫面 ② 你問 AI（或換一個品牌 AI）的話 ③ AI 怎麼判斷、怎麼修。","options":[],"correct":null,"answer":"（參考評分重點）：(1) 是否真的去「觸發」了邊界，不是只看第一眼；(2) 高風險的事（金流／狀態／扣款）有沒有回到「親手點、親眼看」驗證，而不是信 AI 嘴上說沒事；(3) 截圖＋追問是否具體可操作。"},{"id":"hw_14_101","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第一題","type":"mc","stem":"一位媽媽站在才藝教室門口，滑著它的 Instagram 看舞臺照與家長留言。依本講說法，她心裡真正在問的是下列何者？","options":["(1) 這門課的師資證照齊不齊全","(2) 如果我讓孩子來這裡學，我會是個什麼樣的媽媽","(3) 這家教室的學費在同業裡算不算便宜","(4) 這個品牌在網路上的評分有幾顆星"],"correct":1,"answer":"(2)。"},{"id":"hw_14_102","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第二題","type":"mc","stem":"本講把「名額管理與候補遞補」列為技術主題，主要是因為它支撐了哪一條利潤主線？","options":["(1) 指定器材與教材的綁定收入","(2) 每學期一場成果發表會的活動收入","(3) 一對六、一對八的團體課人力槓桿","(4) 一對一名師個人魅力帶來的高單價"],"correct":2,"answer":"(3)。"},{"id":"hw_14_103","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第三題","type":"mc","stem":"關於才藝教室網站上的班級名額呈現，下列哪一種寫法符合本講「名額是可驗證資訊，不是操控」的底線？","options":["(1) 最後 1 席，今天不報名就沒了！","(2) 名額即將額滿，手刀搶位中","(3) 週六 10:00 初階舞蹈班：名額 8 人，目前 7 人，可申請試上","(4) 熱門時段秒殺，錯過再等一年"],"correct":2,"answer":"(3)。"},{"id":"hw_14_104","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第四題","type":"mc","stem":"依本講「試上到正式報名」的狀態流程，家長申請試上、教室安排好時段、孩子也來上過課之後，下列何者不是「已試上」之後合理的分支去向？","options":["(1) 建議班級並轉為正式報名","(2) 名額已滿，進入候補","(3) 老師評估後判定再觀察或不適合","(4) 退回「尚未申請試上」的初始狀態"],"correct":3,"answer":"(4)。"},{"id":"hw_14_105","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第五題","type":"tf","stem":"才藝教室的客人是孩子、付錢的是家長，所以招生網站只要把課程教得多好說清楚、討孩子喜歡就夠了，不必特別回應家長的情感需求。","options":[],"correct":"X","answer":"×。才藝教室的三個角色分開在不同位置——客人是孩子、付錢的是家長、真正需要被滿足的是家長的情感帳戶。撐起每月學費的核心動力，是家長收到孩子成果的讚、播放舞臺影片時的自豪，所以「可展示的進步」是這門生意的供氧管。招生網站的主要溝通對象是「希望自己是個好父母的家長」，光討孩子喜歡並不夠。"},{"id":"hw_14_106","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第六題","type":"tf","stem":"「免費試上一堂」這種設計，是先讓家長用低門檻的一步體驗，再依老師建議與名額轉成正式報名，比一開始就要求填報名表並繳費更能提升從「考慮」到「行動」的轉換。","options":[],"correct":"O","answer":"○。試上轉正式是本講最重要的招生轉換流程：先用「免費試上一堂」這種低門檻、低風險的一步，讓家長與孩子親身體驗，再依老師建議與名額轉成正式報名。比起一開始就要家長填報名表並繳費，這種漏斗設計把「考慮」到「行動」之間的阻力降到最低，明顯提升轉換意願。"},{"id":"hw_14_107","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第七題","type":"short","stem":"本講提到家長在選教室前，理性語言底下藏著三個核心恐懼。請列出這三個恐懼，並各自寫出網站可以用哪一項「信任觸發」來回應。","options":[],"correct":null,"answer":"本講指出家長的三個核心恐懼，以及網站對應的信任觸發——(1) 黃金期流失的焦慮：「三歲看大、七歲看老」讓家長怕選錯就錯過孩子的最佳發展窗口。網站可用師資透明度的主動聲明（學歷、教齡、認證、犯罪記錄查核說明）讓家長相信把黃金期交給對的人。(2) 環境安全的不確定：老師有沒有耐心、器材安不安全、助理是不是工讀生，家長很少開口卻一直在推斷。網站可用開放觀察窗的透明度政策（例如「家長可在走廊旁聽區旁觀第一堂課」）回應——能被看見的教室，是不害怕被看見的教室。(3) 投入看不到進展的虛無感：家長不敢說出口的是「我不知道這些錢花得值不值得」。網站可用細膩的課後成長記錄回應，不是「今天很好」，而是「連續保持了八拍的穩定」這種粒度，讓家長覺得孩子被真正看見。（三個恐懼也對應三個說得出口的猶豫：怎麼知道孩子有沒有進步、老師看不看得出孩子特質、孩子請假怎麼辦。）"},{"id":"hw_14_108","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第八題","type":"short","stem":"本講列出三種「在業界確實存在、但你不該碰」的招生黑暗手法。請任選兩種，說明它各借用了什麼心理機制，以及為什麼本講主張不走這條路。","options":[],"correct":null,"answer":"本講列出三種招生黑暗手法，任選兩種說明——\n　• 報名當天的名額勒索：「只剩這時段，今天決定才打折，明天恢復原價」是「稀缺製造＋時間壓力」的組合，借用席亞爾迪尼的稀缺性原則（人對即將消失的選項評價會不自覺拉高）。它逼家長在資訊不完整下，做出影響孩子好幾個月、事後又難退費的決定。能在陽光下站得住的生意，不需要靠限時拿家長的錢。\n　• 虛假名師與影子教學：廣告打「旅義鋼琴演奏家親自指導」，開學後大師再沒出現，平日授課的是剛畢業的工讀生，借用權威效應（有來頭的名字讓人放下判斷力）。它違反廣告不實規定、打斷孩子的學習連續性，更違背家長把孩子交給你的信任。\n　• 無限期停課與不退費陷阱：以「找不到師資」宣告停課，課沒復、學費不退，只搬出定型化契約裡「不可抗力恕不退費」的小字，利用資訊不對稱與家長的投訴時間成本。臺灣《消費者保護法》第 11、12 條對顯失公平條款有保護規定。（共同理由：本講主張要做的不是「有效的生意」，而是「十年後還抬得起頭的生意」——這些手法存在，但我們選擇不用，因為它賠掉的是社區口碑與你面對自己的方式。）"},{"id":"hw_14_109","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"第九題","type":"practice","stem":"請用本講 5.1 的提示詞，讓你選的 Vibe Coding 工具產出一個才藝教室招生頁 index.html。產出後，請依本講 5.3 的檢查清單，至少核對「試上／正式報名／候補是不是三個不同狀態」與「補課、退費規則是否在報名前看得到」兩項，記錄你發現的問題與你打算用的修改句，並用手機寬度打開確認主要行動可以完成。","options":[],"correct":null,"answer":"（參考評分重點）：本題為實作，無單一標準答案，評分看三件事——\n　(1) 是否完成產出與檢查流程：用 5.1 提示詞產出 index.html、存檔，並用手機寬度打開確認主要行動（預約試上、查看班級名額、送出表單看到確認訊息）能完成、文字與按鈕不重疊。\n　(2) 是否抓到本講核心的狀態與規則檢查：能指出「試上／正式報名／候補要是三個不同狀態，而不是混成同一張表單」，例如試上有「已申請、已排定、已完成、未出席、已取消」，候補有「候補中、已通知、逾期未回覆、轉正式」；以及「班級名額要有上限，額滿時導向候補而非繼續報名」「補課、退費、教材費規則要在報名前看得到」。只記錄「版面好不好看」而沒碰到狀態與規則，屬未達重點。\n　(3) 修改句是否可操作：例如「請把試上表單和正式報名拆成兩個不同狀態，額滿的班級改成顯示『可登記候補』而不是繼續開放報名」「請把補課次數與退費規則放到報名按鈕之前，讓家長繳費前就看得到」「請把名額改寫成『上限 8、目前 7、可申請試上』這種可驗證寫法，移除『最後一席』式話術」。並確認修改後其他區塊沒有被弄壞。"},{"id":"hw_14_110","source":"hw","sourceLabel":"作業解答","chapterNum":14,"chapterTitle":"第十四章 才藝教室網站","label":"主動測試題（實作）","type":"practice","stem":"用第 1 講的四步測試迴圈（預測 → 觸發＋親眼看畫面 → 故意弄壞它 → 問 AI／換一個 AI 當線索），測你做出來的這個網站。逐項做下面動作，每個做出「⚠」就截圖：\n這頁是 L3：家長填完表單會卡進名額與候補的狀態流轉，所以重點測「狀態有沒有照規則跑」。把自己當成一個家長，故意這樣弄壞它：\n　• 同一個額滿班級報兩次：找一個已寫「額滿」的班 → 連按兩次「報名」或「登記候補」→ ☑ 第二次被擋下來／⚠ 又收一筆就截圖。名額不會自己守規矩，AI 常只把「額滿」做成一行字、底下按鈕照樣能按。\n　• 滿班還能不能硬報：對「目前 8／上限 8」的班 → 直接送出報名 → ☑ 它擋你、改導向候補／⚠ 默默讓你入班把人數變成 9 就截圖。\n　• 候補遞補對不對：取消一個已入班學員 → 看空出的名額有沒有讓候補順位第一的人變「已通知」、人數有沒有減一 → 再看那個「逾期未回覆」會不會自己順移到下一位 → ⚠ 沒遞補、人數沒減、順位沒移就截圖。\n　• 流程走一半重整：試上表單填到一半 → 按瀏覽器重新整理 → ☑ 資料清空重來／⚠ 下一筆半殘的報名就截圖。\n　• 順手補 L2 兩招：表單空白直接送看擋不擋；孩子年齡欄填中文或負數看認不認得 → ⚠ 照收、不報錯就截圖。\n判斷可以拍下來丟回給 AI，但名額和候補這條線，畫面說了算——你問寫網站那個 AI「額滿會擋第二次報名嗎？候補會自動遞補嗎？」它幾乎一定回「會」，就算它根本沒做。AI 是被告不是法官，它做出來的網頁才是證據，它的嘴只是證詞；只信你親手點兩次、親眼看到第二次被擋下來的那個畫面。\n交三樣：① 你截下的 ⚠ 畫面 ② 你問 AI（或換一個品牌 AI）的話 ③ AI 怎麼判斷、怎麼修。","options":[],"correct":null,"answer":"（參考評分重點）：(1) 是否真的去「觸發」了邊界，不是只看第一眼；(2) 高風險的事（金流／狀態／扣款）有沒有回到「親手點、親眼看」驗證，而不是信 AI 嘴上說沒事；(3) 截圖＋追問是否具體可操作。"}];
+    const STORAGE_KEY = "web_design_8_14_quiz_v1";
+    const TYPE_LABELS = { mc: "選擇題", tf: "是非題", short: "簡答／情境題", practice: "實作／主動測試" };
+
+    let state = loadState();
+    let mode = "quiz"; // "quiz" | "list"
+    let shuffled = false;
+    let showAllListAns = false;
+    let currentIndex = 0;
+    let filtered = [];
+    let revealedMap = {};
+    let selectedMap = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { results: {}, starred: {}, notes: {} };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function applyFilters(resetIdx = true) {
+      const src = document.getElementById("sourceFilter").value;
+      const ch = document.getElementById("chapterFilter").value;
+      const tp = document.getElementById("typeFilter").value;
+      const sc = document.getElementById("scopeFilter").value;
+
+      filtered = QUESTIONS.filter(q => {
+        if (src !== "all" && q.source !== src) return false;
+        if (ch !== "all" && String(q.chapterNum) !== ch) return false;
+        if (tp !== "all" && q.type !== tp) return false;
+        const res = state.results[q.id];
+        if (sc === "unanswered" && res) return false;
+        if (sc === "wrong" && res !== "wrong") return false;
+        if (sc === "starred" && !state.starred[q.id]) return false;
+        return true;
+      });
+
+      if (shuffled) {
+        for (let i = filtered.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+        }
+      }
+      if (resetIdx) currentIndex = 0;
+      if (currentIndex >= filtered.length) currentIndex = Math.max(0, filtered.length - 1);
+      render();
+    }
+
+    function renderStats() {
+      const total = QUESTIONS.length;
+      const resVals = Object.values(state.results);
+      const answered = resVals.length;
+      const right = resVals.filter(v => v === "right").length;
+      const wrong = resVals.filter(v => v === "wrong").length;
+      const starred = Object.values(state.starred).filter(Boolean).length;
+      const acc = answered ? Math.round((right / answered) * 100) : 0;
+      document.getElementById("statsBar").innerHTML = `
+        <span class="stat-pill">已練 ${answered} / ${total}</span>
+        <span class="stat-pill">正確率 ${acc}%</span>
+        <span class="stat-pill">錯題 ${wrong}</span>
+        <span class="stat-pill">收藏 ${starred}</span>
+      `;
+    }
+
+    function renderQuestionCard(q, idxInList, isListMode) {
+      const res = state.results[q.id];
+      const isStarred = !!state.starred[q.id];
+      const isRevealed = isListMode ? (showAllListAns || !!revealedMap[q.id]) : !!revealedMap[q.id];
+      const userPick = selectedMap[q.id];
+
+      let statusBadge = "";
+      if (res === "right") statusBadge = `<span class="badge badge-done">✓ 已答對</span>`;
+      else if (res === "wrong") statusBadge = `<span class="badge badge-wrong">✗ 錯題本</span>`;
+
+      let bodyHtml = "";
+      if (q.type === "mc") {
+        bodyHtml += `<div class="options-list">`;
+        q.options.forEach((opt, i) => {
+          let cls = "opt-btn";
+          if (isRevealed) {
+            if (i === q.correct) cls += " correct";
+            else if (userPick === i && i !== q.correct) cls += " wrong";
+          }
+          bodyHtml += `<button class="${cls}" ${isRevealed ? "disabled" : ""} onclick="answerMC('${q.id}', ${i})">${escHtml(opt)}</button>`;
+        });
+        bodyHtml += `</div>`;
+      } else if (q.type === "tf") {
+        const oCls = "opt-btn tf-btn" + (isRevealed ? (q.correct === "O" ? " correct" : (userPick === "O" ? " wrong" : "")) : "");
+        const xCls = "opt-btn tf-btn" + (isRevealed ? (q.correct === "X" ? " correct" : (userPick === "X" ? " wrong" : "")) : "");
+        bodyHtml += `
+          <div class="tf-grid">
+            <button class="${oCls}" ${isRevealed ? "disabled" : ""} onclick="answerTF('${q.id}', 'O')">○ 正確</button>
+            <button class="${xCls}" ${isRevealed ? "disabled" : ""} onclick="answerTF('${q.id}', 'X')">× 錯誤</button>
+          </div>
+        `;
+      } else {
+        const noteVal = state.notes[q.id] || "";
+        bodyHtml += `
+          <textarea class="scratchpad" placeholder="可在此試寫重點或關鍵字（會自動儲存）..." oninput="saveNote('${q.id}', this.value)">${escHtml(noteVal)}</textarea>
+          <div class="btn-group">
+            <button class="primary" onclick="toggleReveal('${q.id}')">${isRevealed ? "隱藏參考解答" : "顯示參考解答"}</button>
+          </div>
+        `;
+      }
+
+      if ((q.type === "mc" || q.type === "tf") && !isRevealed) {
+        bodyHtml += `<div class="btn-group"><button onclick="toggleReveal('${q.id}')">直接看解答</button></div>`;
+      }
+
+      let ansHtml = "";
+      if (isRevealed) {
+        let boxCls = "answer-box";
+        let titleText = "參考解答與詳解";
+        if ((q.type === "mc" || q.type === "tf") && userPick !== undefined) {
+          if (userPick === q.correct) {
+            boxCls += " ok-box";
+            titleText = "✓ 答對了！詳解";
+          } else {
+            boxCls += " err-box";
+            titleText = "✗ 答錯了，已自動加入錯題本";
+          }
+        }
+        ansHtml += `
+          <div class="${boxCls}">
+            <span class="answer-title">${titleText}</span>
+            <div>${escHtml(q.answer)}</div>
+          </div>
+        `;
+        if (q.type === "short" || q.type === "practice") {
+          ansHtml += `
+            <div class="self-grade">
+              <button onclick="markSelf('${q.id}', 'right')" class="${res === "right" ? "active" : ""}">✓ 我已掌握</button>
+              <button onclick="markSelf('${q.id}', 'wrong')" class="${res === "wrong" ? "danger" : ""}">✗ 加入錯題本複習</button>
+            </div>
+          `;
+        } else if (userPick !== undefined) {
+          ansHtml += `<div class="self-grade"><button onclick="retryQ('${q.id}')">重作這題</button></div>`;
+        }
+      }
+
+      return `
+        <div class="q-card">
+          <div class="q-meta">
+            <div class="badges">
+              <span class="badge badge-source">${escHtml(q.sourceLabel)}</span>
+              <span class="badge badge-ch">${escHtml(q.chapterTitle)}</span>
+              <span class="badge badge-type">${TYPE_LABELS[q.type]}</span>
+              ${statusBadge}
+            </div>
+            <button class="star-btn ${isStarred ? "starred" : ""}" onclick="toggleStar('${q.id}')">${isStarred ? "★ 已收藏" : "☆ 收藏"}</button>
+          </div>
+          <p class="q-stem"><span class="q-label">${idxInList + 1}. ${escHtml(q.label)}：</span>${escHtml(q.stem)}</p>
+          ${bodyHtml}
+          ${ansHtml}
+        </div>
+      `;
+    }
+
+    function render() {
+      renderStats();
+      const main = document.getElementById("mainArea");
+      document.getElementById("toggleAllAnsBtn").style.display = mode === "list" ? "inline-block" : "none";
+      document.getElementById("toggleAllAnsBtn").textContent = showAllListAns ? "全部收合解答" : "全部展開解答";
+
+      if (filtered.length === 0) {
+        main.innerHTML = `<div class="panel empty-state">目前篩選條件下沒有題目，請切換其他條件或重置篩選。</div>`;
+        return;
+      }
+
+      if (mode === "quiz") {
+        const q = filtered[currentIndex];
+        const pct = Math.round(((currentIndex + 1) / filtered.length) * 100);
+        main.innerHTML = `
+          <div class="progress-wrap">
+            <span>第 ${currentIndex + 1} / ${filtered.length} 題</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <span>${pct}%</span>
+          </div>
+          ${renderQuestionCard(q, currentIndex, false)}
+          <div class="nav-row">
+            <button onclick="prevQ()" ${currentIndex === 0 ? "disabled" : ""}>← 上一題</button>
+            <button class="primary" onclick="nextQ()" ${currentIndex >= filtered.length - 1 ? "disabled" : ""}>下一題 →</button>
+          </div>
+          <div class="shortcut-hint">鍵盤快捷鍵：1–4 選選項 ｜ O / X 是非題 ｜ Space 展開解答 ｜ ← / → 切換題目</div>
+        `;
+      } else {
+        let htmlStr = `<div class="progress-wrap"><span>共篩選出 ${filtered.length} 題</span></div>`;
+        filtered.forEach((q, idx) => {
+          htmlStr += renderQuestionCard(q, idx, true);
+        });
+        main.innerHTML = htmlStr;
+      }
+    }
+
+    window.answerMC = function(id, pick) {
+      const q = QUESTIONS.find(x => x.id === id);
+      selectedMap[id] = pick;
+      revealedMap[id] = true;
+      state.results[id] = (pick === q.correct) ? "right" : "wrong";
+      saveState();
+      render();
+    };
+
+    window.answerTF = function(id, pick) {
+      const q = QUESTIONS.find(x => x.id === id);
+      selectedMap[id] = pick;
+      revealedMap[id] = true;
+      state.results[id] = (pick === q.correct) ? "right" : "wrong";
+      saveState();
+      render();
+    };
+
+    window.toggleReveal = function(id) {
+      revealedMap[id] = !revealedMap[id];
+      render();
+    };
+
+    window.retryQ = function(id) {
+      delete selectedMap[id];
+      delete revealedMap[id];
+      render();
+    };
+
+    window.markSelf = function(id, val) {
+      state.results[id] = val;
+      saveState();
+      render();
+    };
+
+    window.toggleStar = function(id) {
+      state.starred[id] = !state.starred[id];
+      saveState();
+      render();
+    };
+
+    window.saveNote = function(id, val) {
+      state.notes[id] = val;
+      saveState();
+    };
+
+    window.prevQ = function() {
+      if (currentIndex > 0) { currentIndex--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    };
+
+    window.nextQ = function() {
+      if (currentIndex < filtered.length - 1) { currentIndex++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    };
+
+    ["sourceFilter", "chapterFilter", "typeFilter", "scopeFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => applyFilters(true));
+    });
+
+    document.getElementById("modeQuizBtn").addEventListener("click", () => {
+      mode = "quiz";
+      document.getElementById("modeQuizBtn").classList.add("active");
+      document.getElementById("modeListBtn").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("modeListBtn").addEventListener("click", () => {
+      mode = "list";
+      document.getElementById("modeListBtn").classList.add("active");
+      document.getElementById("modeQuizBtn").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      shuffled = !shuffled;
+      document.getElementById("shuffleBtn").classList.toggle("active", shuffled);
+      applyFilters(true);
+    });
+
+    document.getElementById("toggleAllAnsBtn").addEventListener("click", () => {
+      showAllListAns = !showAllListAns;
+      render();
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (confirm("確定要清除所有作答紀錄、錯題本與收藏嗎？")) {
+        state = { results: {}, starred: {}, notes: {} };
+        revealedMap = {};
+        selectedMap = {};
+        saveState();
+        applyFilters(true);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (mode !== "quiz" || filtered.length === 0) return;
+      if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      const q = filtered[currentIndex];
+      if (e.key === "ArrowRight") { nextQ(); }
+      else if (e.key === "ArrowLeft") { prevQ(); }
+      else if (e.key === " ") { e.preventDefault(); toggleReveal(q.id); }
+      else if (q.type === "mc" && !revealedMap[q.id] && ["1","2","3","4"].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (idx < q.options.length) answerMC(q.id, idx);
+      } else if (q.type === "tf" && !revealedMap[q.id]) {
+        if (e.key.toLowerCase() === "o") answerTF(q.id, "O");
+        else if (e.key.toLowerCase() === "x") answerTF(q.id, "X");
+      }
+    });
+
+    applyFilters(true);
+  </script>
+</body>
+</html>
